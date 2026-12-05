@@ -1,0 +1,96 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Is native CSS nesting enough to drop Sass? · lijovijayan</title><meta name="description" content="With Firefox 117 out at the end of August, native CSS nesting works in all three major browsers."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/15-is-native-css-nesting-enough-to-drop-sass"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Is native CSS nesting enough to drop Sass? · lijovijayan"><meta property="og:description" content="With Firefox 117 out at the end of August, native CSS nesting works in all three major browsers."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/15-is-native-css-nesting-enough-to-drop-sass"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2023-09-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Is native CSS nesting enough to drop Sass? · lijovijayan"><meta name="twitter:description" content="With Firefox 117 out at the end of August, native CSS nesting works in all three major browsers."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Is native CSS nesting enough to drop Sass?","description":"With Firefox 117 out at the end of August, native CSS nesting works in all three major browsers.","datePublished":"2023-09-15T00:00:00.000Z","dateModified":"2023-09-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/15-is-native-css-nesting-enough-to-drop-sass"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Is native CSS nesting enough to drop Sass?</h1> <p class="lede">With Firefox 117 out at the end of August, native CSS nesting works in all three major browsers.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2023-09-15T00:00:00.000Z"> Sep 15, 2023 </time> <span aria-hidden="true">·</span> <span>4 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/css">css</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p>With Firefox 117 out at the end of August, native CSS nesting works in all three major browsers. For a lot of projects, nesting was the main reason Sass was in the build at all. So can it go?</p>
+<h2 id="what-already-works-like-sass">What already works like Sass</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  padding</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  border-radius</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x26;:hover {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    box-shadow: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 2</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 8</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">px</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> rgb</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> / </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.15</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  .title</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    font-weight</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">600</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  @media</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">min-width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">40</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    padding: 1.5rem;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>Pseudo-classes with &#x26;, nested class selectors and media queries inside a rule all behave the way you’d expect coming from Sass.</p>
+<h2 id="the-catch-with-element-selectors">The catch with element selectors</h2>
+<p>In Chrome and Safari, this doesn’t work yet:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    margin</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>The first version of the spec didn’t allow a nested selector to start with a letter. The parser couldn’t tell p { apart from the start of a property like padding: without looking ahead. The spec has since been relaxed and Firefox 117 already ships the relaxed version, but until Chrome and Safari catch up, start element selectors with &#x26;:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x26; </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">p</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    margin</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>I’d put &#x26; in front of every nested selector for now. It works everywhere and it’s obvious at a glance which lines are nested rules.</p>
+<h2 id="no-gluing-class-names-together">No gluing class names together</h2>
+<p>This is the big one if you use BEM. In Sass, &#x26; is text that gets pasted in:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x26;__</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">title</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">font-weight</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">600</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; }     // </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card__title</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x26;--featured { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">border-color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">gold</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">; } // </span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card--featured</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>In CSS, &#x26; stands for the parent selector as a whole, not as a string. &#x26;__title doesn’t turn into .card__title, and there’s no other way to build a class name out of pieces. Those rules have to be written out in full.</p>
+<h2 id="specificity-can-change">Specificity can change</h2>
+<p>Native nesting treats the parent as if it were wrapped in :is(). That’s normally invisible, but it matters when the parent is a list:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>#sidebar, .panel {</span></span>
+<span class="line"><span>  &#x26; a {</span></span>
+<span class="line"><span>    color: teal;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>Sass compiles this to #sidebar a, .panel a, so links in .panel get class-level specificity. Native CSS reads it as :is(#sidebar, .panel) a, and :is() always takes the specificity of its most specific argument. So links in .panel suddenly have ID-level specificity and can override things they didn’t before. If you see odd overrides after switching, check for selector lists in parents.</p>
+<h2 id="what-sass-still-gives-you">What Sass still gives you</h2>
+<ul>
+<li>mixins and functions,</li>
+<li>loops and maps for generating utility classes,</li>
+<li>@extend,</li>
+<li>variables that work in media queries.</li>
+</ul>
+<p>That last one is easy to miss. Custom properties replace most Sass variables, but @media (min-width: var(—tablet)) doesn’t work. Media query conditions can’t use custom properties, so breakpoints are one place where a Sass variable still does something CSS can’t.</p>
+<p>Color math is mostly covered now. color-mix() works in all three browsers, and calc() with custom properties handles the spacing math most stylesheets need.</p>
+<h2 id="older-browsers">Older browsers</h2>
+<p>A browser without nesting support doesn’t partly understand your stylesheet, it simply drops the nested rules. If you still support Safari before 16.5 or Chrome before 112, keep a build step that flattens nesting, like postcss-nesting or Lightning CSS. You get to write native syntax now and remove the build step later.</p>
+<h2 id="so-can-it-go">So, can it go?</h2>
+<p>If your Sass is mostly nesting and variables, probably yes. Write &#x26; in front of nested selectors, move variables to custom properties, keep breakpoints in a few repeated media queries, and spell out BEM class names. If you rely on mixins, loops or a big @extend setup, Sass still earns its place.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Tuning Marlin for an arm, one commit at a time · lijovijayan</title><meta name="description" content="Getting six motors to answer to six letters was the easy part."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/35-tuning-marlin-for-an-arm-one-commit-at-a-time"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Tuning Marlin for an arm, one commit at a time · lijovijayan"><meta property="og:description" content="Getting six motors to answer to six letters was the easy part."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/35-tuning-marlin-for-an-arm-one-commit-at-a-time"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2025-05-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Tuning Marlin for an arm, one commit at a time · lijovijayan"><meta name="twitter:description" content="Getting six motors to answer to six letters was the easy part."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Tuning Marlin for an arm, one commit at a time","description":"Getting six motors to answer to six letters was the easy part.","datePublished":"2025-05-15T00:00:00.000Z","dateModified":"2025-05-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/35-tuning-marlin-for-an-arm-one-commit-at-a-time"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Tuning Marlin for an arm, one commit at a time</h1> <p class="lede">Getting six motors to answer to six letters was the easy part.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2025-05-15T00:00:00.000Z"> May 15, 2025 </time> <span aria-hidden="true">·</span> <span>6 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/marlin">marlin</a></li><li><a class="tag" href="/tags/robotics">robotics</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p><em>Code: marlin-firmware commit history · Watch: 6DOF arm first test · Pick and place with a new gripper</em></p>
+<p>Getting six motors to answer to six letters was the easy part. Getting each joint to move the right way, by the right amount, without overheating, took about a dozen small commits over three days in late April. Reading them back, they make a decent checklist.</p>
+<h2 id="the-history-roughly">The history, roughly</h2>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Commit</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>17 Mar</td>
+<td>enabled I, J and K</td>
+<td>88.88 steps per degree on every joint, a guess at 10:1 gearing</td>
+</tr>
+<tr>
+<td>18 Mar</td>
+<td>minor axis unit updates</td>
+<td>8.89 on every joint (no gearing), 30°/s max speed</td>
+</tr>
+<tr>
+<td>25 Apr</td>
+<td>updated gear ratio and axis limits</td>
+<td>real gear ratios per joint, real travel limits</td>
+</tr>
+<tr>
+<td>25 Apr</td>
+<td>reversed the x axis direction</td>
+<td>X turned the wrong way</td>
+</tr>
+<tr>
+<td>25 to 26 Apr</td>
+<td>backoff after homing</td>
+<td>move away from the hard stop once homed</td>
+</tr>
+<tr>
+<td>26 Apr</td>
+<td>current for Y axis</td>
+<td>Y current lowered to reduce heating</td>
+</tr>
+<tr>
+<td>26 Apr</td>
+<td>limited maximum accel</td>
+<td>cap what a host can set with M201</td>
+</tr>
+<tr>
+<td>26 Apr</td>
+<td>editable homing feedrate</td>
+<td>change homing speed with M210</td>
+</tr>
+<tr>
+<td>27 Apr</td>
+<td>accurate control over the angles</td>
+<td>Y, J and K gear trains corrected</td>
+</tr>
+</tbody>
+</table>
+<h2 id="steps-per-degree">Steps per degree</h2>
+<p>This is the number everything else depends on. Marlin’s “steps per unit” becomes steps per degree on an arm, and you work it out from the motor and the gearing:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// steps per degree = microsteps / step angle × gear ratio</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> stepsPerDegree</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ({ </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">stepAngle</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">microsteps</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 16</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">ratio</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  (microsteps </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> stepAngle) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ratio;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">stepsPerDegree</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ stepAngle: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1.8</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, ratio: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">100</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> /</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 16</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 55.56</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">stepsPerDegree</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ stepAngle: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.9</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, ratio: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">32</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> /</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 16</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> });  </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 35.56</span></span></code></pre>
+<p>A standard 1.8° motor at 16 microsteps gives 8.89 steps per degree of motor shaft. Every pulley or gearbox after that multiplies it. Here’s where the config ended up:</p>
+<table>
+<thead>
+<tr>
+<th>Joint</th>
+<th>Motor</th>
+<th>Gearing</th>
+<th>Steps per degree</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>X</td>
+<td>1.8° NEMA 17</td>
+<td>16T to 100T belt, 6.25:1</td>
+<td>55.56</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>1.8° motor with a 5.18:1 gearbox</td>
+<td>gearbox, then 16T to 80T belt, 25.9:1 total</td>
+<td>230.22</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>1.8° NEMA 17</td>
+<td>16T to 100T belt, 6.25:1</td>
+<td>55.56</td>
+</tr>
+<tr>
+<td>A</td>
+<td>1.8° NEMA 14</td>
+<td>16T to 60T belt, 3.75:1</td>
+<td>33.33</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0.9° NEMA 14</td>
+<td>16T to 32T belt, 2:1</td>
+<td>35.56</td>
+</tr>
+<tr>
+<td>C</td>
+<td>1.8° motor</td>
+<td>direct drive</td>
+<td>8.89</td>
+</tr>
+</tbody>
+</table>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">#define</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> DEFAULT_AXIS_STEPS_PER_UNIT</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">55.56</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">230.22</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">55.56</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">33.33</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">35.56</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8.89</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span></code></pre>
+<p>The history shows why it’s worth writing the gear train down. On 25 April, Y was set to 74.0, worked out as if it were a motor with a tiny step angle. Two days later it became 230.22, as a normal motor behind a 5.18:1 gearbox and a 5:1 belt. With the old value, asking Y for 90° would have moved it about 29°. B and C changed in the same commit, once it was clear that B had the 0.9° motor and a 2:1 belt, and C was direct drive.</p>
+<p>To check a joint, home it, command a big move like G1 A90, and measure the angle with a protractor or a phone level app. If it’s off, scale the value (new = old × commanded ÷ measured) and try it live before reflashing:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">M92 A33.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">33</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">   ; set steps per degree </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">for</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> A</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">M500         ; save to EEPROM</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">M503         ; print all current settings</span></span></code></pre>
+<p>M503 is worth running before every commit. Pasting its output into the commit message gives you a record of what the board was actually running, not just what the source said.</p>
+<h2 id="travel-limits">Travel limits</h2>
+<p>Each joint homes to its minimum, so 0 is the home position and the limits are measured from there:</p>
+<p>#define X_MIN_POS 0
+#define X_MAX_POS 260
+#define Y_MIN_POS 0
+#define Y_MAX_POS 80
+#define Z_MIN_POS 0
+#define Z_MAX_POS 102.5
+#define I_MIN_POS 0
+#define I_MAX_POS 180</p>
+<p>With software endstops on (the default), Marlin clips any move to these ranges. On a printer that keeps the nozzle over the bed. On an arm it keeps the joint from tearing its own cables.</p>
+<h2 id="direction">Direction</h2>
+<p>For each joint, decide which way is positive, then flip INVERT_X_DIR and friends until G1 X10 after homing goes that way. The history shows X flipped in April, then other joints in May and June, one at a time as they were tested.</p>
+<p>If you plan to use ROS later, pick “positive” to match the joint axes in the robot’s URDF. Otherwise MoveIt and Marlin will disagree about which way is up, and you’ll end up negating values in code, which is exactly the problem the line follower had.</p>
+<h2 id="current">Current</h2>
+<p>The TMC2209 sets motor current in software, as an RMS value in milliamps:</p>
+<p>#define X_CURRENT  800
+#define Y_CURRENT  250   // was 300, lowered to reduce heating
+#define Z_CURRENT  700
+#define I_CURRENT  180
+#define J_CURRENT  200
+#define K_CURRENT  200</p>
+<p>The small motors near the wrist need far less than the ones at the base, and running them near their rating means hot motors and soft PLA mounts. The geared Y motor gets torque from its gearbox, which is why its current could come down. M906 changes current live, so you can lower it step by step until the joint starts to skip, then add a margin.</p>
+<h2 id="homing-then-backing-off">Homing, then backing off</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">#define</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> HOMING_BACKOFF_POST_MM</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">15</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">5</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span></code></pre>
+<p>After homing, each joint moves a few degrees away from its stop (the name says mm, but on these axes it’s degrees). Without it, the joint starts its first move pressed against the hard stop. Y backs off further, at 15°.</p>
+<p>One thing I’d revisit: the config bumps every axis again after the first touch (HOMING_BUMP_MM is 5 for all six). Marlin’s own comment recommends a bump of 0 for sensorless homing, because the slow second approach is where stall detection is least reliable.</p>
+<h2 id="limits-on-the-host">Limits on the host</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">#define</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> LIMITED_MAX_ACCEL_EDITING</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">#define</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> MAX_ACCEL_EDIT_VALUES</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2000</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }</span></span></code></pre>
+<p>Hosts like Pronterface can send M201 to change the maximum acceleration. This caps what they can set at 2000°/s², whatever the host asks for. It’s server-side validation for firmware: the client can send anything, the firmware decides what’s allowed.</p>
+<h2 id="the-pattern">The pattern</h2>
+<p>Every one of these commits changes one thing, has a name that says what, and was tested before the next. That’s slower than changing ten defines and flashing once, but with a robot arm, “something is wrong” is not a useful bug report. One change per flash means you always know which change caused it.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

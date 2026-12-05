@@ -1,0 +1,123 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Why a 5 mm peg doesn&#39;t fit a 5 mm hole · lijovijayan</title><meta name="description" content="Files: linear-actuator-with-mg90 on GitHub (STEP and Fusion archive) · Watch: 3D-printed linear actuator · Belt-driven linear rail with servo Z axis"><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/47-why-a-5-mm-peg-doesnt-fit-a-5-mm-hole"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Why a 5 mm peg doesn't fit a 5 mm hole · lijovijayan"><meta property="og:description" content="Files: linear-actuator-with-mg90 on GitHub (STEP and Fusion archive) · Watch: 3D-printed linear actuator · Belt-driven linear rail with servo Z axis"><meta property="og:url" content="https://blog.lijovijayan.dev/blog/47-why-a-5-mm-peg-doesnt-fit-a-5-mm-hole"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2026-03-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Why a 5 mm peg doesn't fit a 5 mm hole · lijovijayan"><meta name="twitter:description" content="Files: linear-actuator-with-mg90 on GitHub (STEP and Fusion archive) · Watch: 3D-printed linear actuator · Belt-driven linear rail with servo Z axis"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Why a 5 mm peg doesn't fit a 5 mm hole","description":"Files: linear-actuator-with-mg90 on GitHub (STEP and Fusion archive) · Watch: 3D-printed linear actuator · Belt-driven linear rail with servo Z axis","datePublished":"2026-03-15T00:00:00.000Z","dateModified":"2026-03-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/47-why-a-5-mm-peg-doesnt-fit-a-5-mm-hole"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Why a 5 mm peg doesn&#39;t fit a 5 mm hole</h1> <p class="lede">Files: linear-actuator-with-mg90 on GitHub (STEP and Fusion archive) · Watch: 3D-printed linear actuator · Belt-driven linear rail with servo Z axis</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2026-03-15T00:00:00.000Z"> Mar 15, 2026 </time> <span aria-hidden="true">·</span> <span>6 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/robotics">robotics</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p>Files: linear-actuator-with-mg90 on GitHub (STEP and Fusion archive) · Watch: 3D-printed linear actuator · Belt-driven linear rail with servo Z axis</p>
+<p>In CAD, a 5 mm peg fits a 5 mm hole perfectly. On a 3D printer, it doesn’t fit at all. Any printed mechanism, like the MG90S rack-and-pinion actuator in this post, comes down to the same lesson: you don’t design the size you want, you design the size the printer will give you.</p>
+<h2 id="why-holes-come-out-small">Why holes come out small</h2>
+<p>Three things shrink a printed hole, and they all push the same way.</p>
+<p>The export. STL files have no circles, only flat triangles. When you export, a round hole becomes a polygon with its corners on the circle and its flat sides inside it. Across the flats, a 5 mm hole is smaller than 5 mm:</p>
+<table>
+<thead>
+<tr>
+<th>Sides</th>
+<th>Across the flats</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>12</td>
+<td>4.83 mm</td>
+</tr>
+<tr>
+<td>16</td>
+<td>4.90 mm</td>
+</tr>
+<tr>
+<td>32</td>
+<td>4.98 mm</td>
+</tr>
+</tbody>
+</table>
+<p>Fusion’s STL export has a refinement setting. Use high for anything that has to fit.</p>
+<p>The plastic. A printed line isn’t a sharp edge. It’s a squashed, rounded bead of plastic, and around a small curve the inside of that bead bulges inwards. Holes come out a little small, and outside edges a little big. How much depends on your printer, nozzle and material, which is exactly why you measure instead of guessing.</p>
+<p>The first layers. The bottom layers get pressed into the bed and spread outwards, the “elephant’s foot”. A peg printed standing up gets a lip at its base that won’t go into anything.</p>
+<p>Holes printed sideways, with their axis flat on the bed, have one more problem: the top of the hole is an overhang, and it sags. The hole comes out slightly oval and short from top to bottom. A teardrop-shaped hole, with a point at the top, prints much cleaner.</p>
+<h2 id="clearance-is-a-parameter-not-a-fix">Clearance is a parameter, not a fix</h2>
+<p>The answer is to design in a gap, called clearance, and to make it a named parameter like in the Fusion post:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>shaft_d     = 5 mm</span></span>
+<span class="line"><span>fit_sliding = 0.3 mm</span></span>
+<span class="line"><span>hole_d      = shaft_d + fit_sliding</span></span></code></pre>
+<p>When the first print is too tight, you change fit_sliding once, and every hole that uses it updates.</p>
+<p>These are common places to start for PLA with a 0.4 mm nozzle on a decently tuned printer. Your printer will disagree a little, which is the point of the next section.</p>
+<table>
+<thead>
+<tr>
+<th>Fit</th>
+<th>Used for</th>
+<th>Start with (on the diameter)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Press fit</td>
+<td>magnets, bearings in a housing</td>
+<td>0 to 0.1 mm</td>
+</tr>
+<tr>
+<td>Snug</td>
+<td>a pinion on a shaft, a pin you push in by hand</td>
+<td>0.15 to 0.2 mm</td>
+</tr>
+<tr>
+<td>Sliding</td>
+<td>a rack in its guide, parts that telescope</td>
+<td>0.3 to 0.4 mm</td>
+</tr>
+<tr>
+<td>Loose</td>
+<td>print-in-place hinges</td>
+<td>0.5 mm or more</td>
+</tr>
+</tbody>
+</table>
+<h2 id="test-strips-before-real-parts">Test strips before real parts</h2>
+<p>A full actuator body can take hours to print. A test strip takes minutes. Before printing a part that has to fit, I’d print a small bar with the same hole at several clearances, say +0.1, +0.2, +0.3 and +0.4 mm, plus a matching peg. Each hole’s sketch dimension references the parameter (shaft_d + 0.1 mm and so on), so it stays in sync with the real design.</p>
+<p>Print it the same way round as the real part, in the same material. A hole printed flat and a hole printed sideways are not the same hole.</p>
+<p>Check the printer itself first, though. If a 20 mm calibration cube doesn’t measure 20 mm in both X and Y, or its two diagonals differ, the printer is out of square or out of calibration. Then every fit depends on which way the part faces, and no clearance value will be right for all of them.</p>
+<h2 id="racks-and-gears-that-actually-mesh">Racks and gears that actually mesh</h2>
+<p>A rack and pinion turns the servo’s rotation into a straight push, and it has its own rules.</p>
+<p>Same module on both. The module is the tooth size in millimetres. A pinion’s pitch diameter is module × teeth, and the rack’s teeth repeat every π × module. If the module doesn’t match, the teeth don’t fit, however carefully everything else is sized.</p>
+<p>Travel from angle. The rack moves by the pinion’s pitch circumference times the fraction of a turn. For example, a module 1 pinion with 20 teeth has a 20 mm pitch diameter, so a 180° sweep of the servo moves the rack:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> travel</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">module</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">teeth</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">degrees</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  Math.</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">PI</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> *</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> module</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> *</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> teeth </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">*</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (degrees </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 360</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">travel</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">20</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">180</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 31.4 mm</span></span></code></pre>
+<p>That’s the trade-off in one line: a bigger pinion gives more travel but less push, because the servo’s torque acts over a longer lever.</p>
+<p>Generate the gear, draw the rack. Fusion comes with a SpurGear sample script (under Utilities, Add-Ins, Scripts and Add-Ins) that builds a pinion from module, tooth count and pressure angle. There’s no built-in rack, but one tooth sketched to the same module and patterned every π × module along a line works fine for small loads.</p>
+<p>Leave room between the teeth. Printed teeth are a little fat, for the same reason holes are a little small. Moving the rack a tenth or two of a millimetre away from the theoretical pitch line stops them binding.</p>
+<p>Print teeth flat. Lay a gear flat, and turn a rack on its side, so the tooth outline is drawn by the nozzle within a layer. If the teeth are built up from stacked layers instead, they come out stepped and rough.</p>
+<h2 id="the-mg90s-pocket">The MG90S pocket</h2>
+<p>The actuator’s README lists the MG90S body as 22.5 × 12 × 35.5 mm. That’s the size of the servo, not the size of the hole it goes in. A pocket drawn at exactly 22.5 × 12 mm won’t take it. A pocket at the servo’s size plus a snug or sliding fit will, and it’s the same parameter trick again.</p>
+<p>All of this comes down to one habit: treat the printer like a dependency with known quirks, and design for the version of it you actually have.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

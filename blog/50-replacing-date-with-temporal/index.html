@@ -1,0 +1,137 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Replacing Date with Temporal · lijovijayan</title><meta name="description" content="JavaScript's Date was copied from Java in 1995, and even Java replaced its version long ago. We've all worked around it with Moment, date-fns, Luxon or Day. js."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/50-replacing-date-with-temporal"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Replacing Date with Temporal · lijovijayan"><meta property="og:description" content="JavaScript's Date was copied from Java in 1995, and even Java replaced its version long ago. We've all worked around it with Moment, date-fns, Luxon or Day. js."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/50-replacing-date-with-temporal"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2026-08-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Replacing Date with Temporal · lijovijayan"><meta name="twitter:description" content="JavaScript's Date was copied from Java in 1995, and even Java replaced its version long ago. We've all worked around it with Moment, date-fns, Luxon or Day. js."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Replacing Date with Temporal","description":"JavaScript's Date was copied from Java in 1995, and even Java replaced its version long ago. We've all worked around it with Moment, date-fns, Luxon or Day. js.","datePublished":"2026-08-15T00:00:00.000Z","dateModified":"2026-08-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/50-replacing-date-with-temporal"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Replacing Date with Temporal</h1> <p class="lede">JavaScript&#39;s Date was copied from Java in 1995, and even Java replaced its version long ago. We&#39;ve all worked around it with Moment, date-fns, Luxon or Day. js.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2026-08-15T00:00:00.000Z"> Aug 15, 2026 </time> <span aria-hidden="true">·</span> <span>4 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/node">node</a></li><li><a class="tag" href="/tags/javascript">javascript</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p>JavaScript’s Date was copied from Java in 1995, and even Java replaced its version long ago. We’ve all worked around it with Moment, date-fns, Luxon or Day.js. Temporal is the built-in replacement, and this year it became practical: Firefox shipped it in 139, Chrome in 144 in January, and Node 26 turns it on by default.</p>
+<h2 id="the-bugs-date-is-famous-for">The bugs Date is famous for</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> d</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2026</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">31</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// January 31 (months start at 0)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">d.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">setMonth</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(d.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">getMonth</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">() </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">d.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toDateString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 'Tue Mar 03 2026'</span></span></code></pre>
+<p>January 31 plus one month is March 3, because February 31 doesn’t exist and Date silently rolls over. And setMonth changed d in place, so anything else holding that object changed too.</p>
+<p>Parsing is just as fun. new Date(‘2026-03-08’) is read as midnight UTC, but new Date(‘2026-03-08T00:00’) is read as midnight local time. Same day, different moments, depending on whether the string has a time in it.</p>
+<h2 id="temporal-has-a-type-for-each-job">Temporal has a type for each job</h2>
+<p>Instead of one Date that tries to be everything, Temporal has separate types:</p>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Represents</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Temporal.PlainDate</td>
+<td>a calendar date, no time or zone</td>
+<td>a birthday, a due date</td>
+</tr>
+<tr>
+<td>Temporal.PlainTime</td>
+<td>a wall-clock time</td>
+<td>opening hours</td>
+</tr>
+<tr>
+<td>Temporal.PlainDateTime</td>
+<td>date and time, no zone</td>
+<td>a form field before you know the zone</td>
+</tr>
+<tr>
+<td>Temporal.ZonedDateTime</td>
+<td>a moment in a specific time zone</td>
+<td>a meeting at 9:00 in New York</td>
+</tr>
+<tr>
+<td>Temporal.Instant</td>
+<td>an exact moment, no zone</td>
+<td>a log timestamp</td>
+</tr>
+<tr>
+<td>Temporal.Duration</td>
+<td>a length of time</td>
+<td>2 hours 30 minutes</td>
+</tr>
+</tbody>
+</table>
+<p>Picking the right type is most of the work, and it prevents a whole class of bugs. A birthday stored as a PlainDate can’t shift by a day when someone opens the app in another time zone.</p>
+<h2 id="date-math-that-does-what-you-mean">Date math that does what you mean</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> due</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Temporal.PlainDate.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">from</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'2026-01-31'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">due.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ months: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '2026-02-28'</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">due.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();                    </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '2026-01-31', unchanged</span></span></code></pre>
+<p>It clamps to the end of February instead of rolling over, and every operation returns a new object. If you’d rather get an error than a clamped date, pass { overflow: ‘reject’ }.</p>
+<p>Time zones and daylight saving time finally behave:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> meeting</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Temporal.ZonedDateTime.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">from</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'2026-03-07T09:00[America/New_York]'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">meeting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ days: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '2026-03-08T09:00:00-04:00[America/New_York]'</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">meeting.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">add</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ hours: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">24</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '2026-03-08T10:00:00-04:00[America/New_York]'</span></span></code></pre>
+<p>US clocks jump forward on March 8, 2026. “One day later” keeps the meeting at 9:00. “24 hours later” is 10:00 local time. Both are correct answers to different questions, and Temporal makes you pick. With Date, the usual + 24 * 60 * 60 * 1000 silently gave you the second one.</p>
+<p>Converting between zones is a single call:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>meeting.add({ days: 1 }).withTimeZone('Asia/Kolkata').toString();</span></span>
+<span class="line"><span>// '2026-03-08T18:30:00+05:30[Asia/Kolkata]'</span></span></code></pre>
+<h2 id="differences-and-durations">Differences and durations</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> start</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Temporal.PlainDate.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">from</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'2026-02-10'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> end</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> Temporal.PlainDate.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">from</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'2026-12-25'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">start.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">until</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(end, { largestUnit: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'months'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> }).</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 'P10M15D'</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">end.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">since</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(start).days;                                  </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 318</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">Temporal.Duration.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">from</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ hours: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, minutes: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">90</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> })</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">round</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ largestUnit: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'hours'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> })</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  .</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toString</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(); </span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// 'PT2H30M'</span></span></code></pre>
+<p>The P10M15D format is ISO 8601: 10 months, 15 days. Durations also have .total({ unit: ‘minutes’ }) when you need one number.</p>
+<h2 id="comparing">Comparing</h2>
+<p>You can’t compare Temporal objects with &#x3C; or >. It throws, on purpose:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>TypeError: Do not use Temporal.PlainDate.prototype.valueOf;</span></span>
+<span class="line"><span>use Temporal.PlainDate.prototype.compare for comparison.</span></span></code></pre>
+<p>Use equals() or the static compare(), which also works as a sort function:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>start.equals(Temporal.PlainDate.from('2026-02-10')); // true</span></span>
+<span class="line"><span>dates.sort(Temporal.PlainDate.compare);</span></span></code></pre>
+<h2 id="working-with-existing-date-code">Working with existing Date code</h2>
+<p>You won’t replace every Date at once. Converting at the edges is easy:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> instant</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> legacyDate.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">toTemporalInstant</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> backToDate</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Date</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(instant.epochMilliseconds);</span></span></code></pre>
+<p>For APIs and databases, use the string forms. toString() and JSON.stringify give ISO strings, and a ZonedDateTime includes its zone name:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">JSON.stringify({ </span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">when</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">Temporal.ZonedDateTime.from('</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">2026-08-14</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">T</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">18</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">30</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">Europe/London</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">')</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> });</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// '{"when":"2026-08-14T18:30:00+01:00[Europe/London]"}'</span></span></code></pre>
+<p>For display, toLocaleString takes the same options as Intl.DateTimeFormat.</p>
+<h2 id="can-you-use-it-today">Can you use it today?</h2>
+<ul>
+<li>Node: yes, in Node 26 without a flag. Not in Node 24.</li>
+<li>Browsers: Chrome, Edge and Firefox, yes. Safari doesn’t ship it yet, so for frontend code you still need a polyfill such as temporal-polyfill or @js-temporal/polyfill.</li>
+<li>TypeScript: 6.0 includes the types with “lib”: [“esnext”].</li>
+</ul>
+<p>On the server, I’d start using it now for new code, especially anything with time zones or calendar math. In the browser, the polyfill adds some bundle size, so whether it’s worth it depends on how much date logic your frontend has. Either way, new code written against Temporal won’t need to change when Safari catches up. You’ll just remove the polyfill.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

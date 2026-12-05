@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Container queries and :has() in practice · lijovijayan</title><meta name="description" content="Firefox 110 shipped size container queries in February, so they now work in every major browser."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/09-container-queries-and-has-in-practice"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Container queries and :has() in practice · lijovijayan"><meta property="og:description" content="Firefox 110 shipped size container queries in February, so they now work in every major browser."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/09-container-queries-and-has-in-practice"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2023-03-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Container queries and :has() in practice · lijovijayan"><meta name="twitter:description" content="Firefox 110 shipped size container queries in February, so they now work in every major browser."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Container queries and :has() in practice","description":"Firefox 110 shipped size container queries in February, so they now work in every major browser.","datePublished":"2023-03-15T00:00:00.000Z","dateModified":"2023-03-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/09-container-queries-and-has-in-practice"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Container queries and :has() in practice</h1> <p class="lede">Firefox 110 shipped size container queries in February, so they now work in every major browser.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2023-03-15T00:00:00.000Z"> Mar 15, 2023 </time> <span aria-hidden="true">·</span> <span>4 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p>Firefox 110 shipped size container queries in February, so they now work in every major browser. Together with :has(), which Chrome and Safari already support, they take care of two things we’ve been hacking around in CSS for years.</p>
+<h2 id="container-queries">Container queries</h2>
+<p>Media queries look at the viewport. That’s fine for page layout, but a component doesn’t care how wide the window is. A product card in a narrow sidebar and the same card in a wide main column need different layouts, even on the same screen.</p>
+<p>Container queries let the card respond to the space it actually has.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card-list</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  container-type</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: inline-size;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  container-name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: cards;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  display</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">grid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  gap</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.75</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@container</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> cards (min-width: 32rem) {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  .card</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    grid-template-columns</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fr</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>There’s a shorthand too: container: cards / inline-size;.</p>
+<p>The one rule to remember is that an element can’t query its own size, only an ancestor’s. That’s why container-type goes on the list and not on the card. If there’s no suitable parent, add a wrapper element.</p>
+<h3 id="when-the-container-collapses">When the container collapses</h3>
+<p>container-type: inline-size tells the browser that the element’s width doesn’t depend on its content. That’s what makes container queries possible without endless layout loops. The side effect is that a container inside something that sizes to its content, like a flex item without a width or an inline-block, can shrink to zero.</p>
+<p>If a container suddenly vanishes, give it a width (width: 100% or flex: 1), or move the container to a block-level parent.</p>
+<h3 id="container-query-units">Container query units</h3>
+<p>There are new units relative to the container. cqi is 1% of the container’s inline size, cqw 1% of its width, and so on. They work nicely for type that scales with the component:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D"> h3</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  font-size</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">clamp</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">4</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">cqi</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1.5</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<h2 id="has">:has()</h2>
+<p>:has() usually gets called the parent selector, but it’s more general than that. It selects an element based on what’s inside it, or on what comes after it.</p>
+<p>A few things that used to need JavaScript:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* cards with an image get a different layout */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card:has</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  grid-template-rows</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">12</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> auto</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* mark the whole field when its input is invalid */</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.field:has</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">:invalid:not</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(:</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">placeholder-shown</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  border-color</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">var</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">--error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* stop the page scrolling while a modal is open */</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">body</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">:has</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">dialog</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">[</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">open</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">]) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  overflow</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">hidden</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* add an asterisk to labels of required inputs */</span></span>
+<span class="line"><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">label</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">:has</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">+</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D"> input</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">:required</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">::after</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  content</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">' *'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>The :not(:placeholder-shown) part stops fields from looking invalid before anyone has typed. It only works if the input has a placeholder.</p>
+<h3 id="firefox-doesnt-have-it-yet">Firefox doesn’t have it yet</h3>
+<p>This matters more than usual. If a browser doesn’t understand a selector, it drops the whole rule, including any other selectors in the same list. So keep :has() rules on their own, and wrap them in @supports:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>@supports selector(:has(a)) {</span></span>
+<span class="line"><span>  .card:has(img) {</span></span>
+<span class="line"><span>    grid-template-rows: 12rem auto;</span></span>
+<span class="line"><span>  }</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>For now, treat :has() as an enhancement. The page should work without it and look better with it. For something that must work everywhere, like the scroll lock, keep a JavaScript fallback until Firefox catches up.</p>
+<p>It’s also worth keeping the part before :has() specific. .field:has(…) gives the browser far fewer elements to re-check on every DOM change than something like *:has(…).</p>
+<h2 id="both-together">Both together</h2>
+<p>The two combine well. Here a card switches layout only when there’s room and it actually has an image:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.card-list</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">  container</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: cards / inline-size;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@container</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> cards (min-width: 32rem) {</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">  .card:has</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">img</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">    grid-template-columns</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">8</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">rem</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 1</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">fr</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  }</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>That used to take a resize observer, an extra class from JavaScript, and a prop telling the card whether it had an image. Now it’s six lines of CSS, and the card works wherever you drop it.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

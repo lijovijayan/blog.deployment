@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Building a line follower in Gazebo · lijovijayan</title><meta name="description" content="Testing a line follower on a real floor is slow. Charge the battery, put the rover down, watch it wander off the line, pick it up, change a number, repeat."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/26-building-a-line-follower-in-gazebo"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Building a line follower in Gazebo · lijovijayan"><meta property="og:description" content="Testing a line follower on a real floor is slow. Charge the battery, put the rover down, watch it wander off the line, pick it up, change a number, repeat."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/26-building-a-line-follower-in-gazebo"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2024-09-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Building a line follower in Gazebo · lijovijayan"><meta name="twitter:description" content="Testing a line follower on a real floor is slow. Charge the battery, put the rover down, watch it wander off the line, pick it up, change a number, repeat."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Building a line follower in Gazebo","description":"Testing a line follower on a real floor is slow. Charge the battery, put the rover down, watch it wander off the line, pick it up, change a number, repeat.","datePublished":"2024-09-15T00:00:00.000Z","dateModified":"2024-09-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/26-building-a-line-follower-in-gazebo"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Building a line follower in Gazebo</h1> <p class="lede">Testing a line follower on a real floor is slow. Charge the battery, put the rover down, watch it wander off the line, pick it up, change a number, repeat.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2024-09-15T00:00:00.000Z"> Sep 15, 2024 </time> <span aria-hidden="true">·</span> <span>4 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/robotics">robotics</a></li><li><a class="tag" href="/tags/ros2">ros2</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p><em>Code: line_follower_ws on GitHub · Watch: The rover learning to follow a line</em></p>
+<p>Testing a line follower on a real floor is slow. Charge the battery, put the rover down, watch it wander off the line, pick it up, change a number, repeat. A simulator turns that loop into seconds, the same way a local dev server beats deploying every change to production. This post walks through the Gazebo setup in my line_follower_ws repo.</p>
+<h2 id="the-workspace">The workspace</h2>
+<p>The repo is a ROS 2 workspace with one package per job:</p>
+<table>
+<thead>
+<tr>
+<th>Package</th>
+<th>What’s in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>line_follower_description</td>
+<td>The robot model, in URDF and xacro</td>
+</tr>
+<tr>
+<td>line_follower_models</td>
+<td>The ground plane with the line drawn on it</td>
+</tr>
+<tr>
+<td>line_follower_worlds</td>
+<td>Gazebo world files</td>
+</tr>
+<tr>
+<td>line_follower_bringup</td>
+<td>Launch files that start everything</td>
+</tr>
+<tr>
+<td>line_follower_controller</td>
+<td>The Python node that does the actual line following</td>
+</tr>
+</tbody>
+</table>
+<p>Splitting it this way is the same instinct as separating components, assets and config in a web project. The controller doesn’t care whether its camera is real or simulated.</p>
+<h2 id="describing-the-robot">Describing the robot</h2>
+<p>URDF is an XML description of a robot: links (rigid parts) connected by joints. Xacro adds variables and includes on top, so it’s to URDF roughly what Sass is to CSS. My model is a 4-wheeled base with a camera on top. Each wheel hangs from a “clamp” link, and each clamp-to-wheel joint is what the simulator spins.</p>
+<h2 id="making-the-wheels-drive">Making the wheels drive</h2>
+<p>In Gazebo Classic, plugins give the model behaviour. The diff-drive plugin listens on /cmd_vel and turns the wheels:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="tsx"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">plugin</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"diff_drive_controller"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> filename</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"libgazebo_ros_diff_drive.so"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">update_rate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>50&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">update_rate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">num_wheel_pairs</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>2&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">num_wheel_pairs</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">left_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>wheel_clamp_4_to_wheel_4&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">left_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">right_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>wheel_clamp_2_to_wheel_2&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">right_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">left_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>wheel_clamp_3_to_wheel_3&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">left_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">right_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>wheel_clamp_1_to_wheel_1&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">right_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_separation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>0.280&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_separation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_separation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>0.280&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_separation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_diameter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>0.100&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_diameter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_diameter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>0.100&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_diameter</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">command_topic</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>cmd_vel&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">command_topic</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">publish_odom</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>true&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">publish_odom</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">robot_base_frame</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>base_footprint&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">robot_base_frame</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">plugin</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
+<p>One thing that looks like a copy-paste mistake but isn’t: with two wheel pairs, the plugin expects wheel_separation and wheel_diameter once per pair.</p>
+<h2 id="giving-it-eyes">Giving it eyes</h2>
+<p>The camera is a sensor attached to a link, with the ROS camera plugin turning its frames into a ROS topic:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="tsx"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">gazebo</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> reference</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"psudo_camera"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">sensor</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"camera_sensor"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> type</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"camera"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">camera</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"camera_sensor"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">image</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>1920&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">width</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">        &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>1080&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">height</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">image</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">camera</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">update_rate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>30.0&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">update_rate</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">plugin</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"camera_controller"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> filename</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"libgazebo_ros_camera.so"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">frame_name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>primary_camera_frame&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">frame_name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">plugin</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">sensor</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">gazebo</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
+<p>That publishes /camera_sensor/image_raw at 30 frames per second, which is exactly what the controller node subscribes to. That said, 1920 by 1080 is far more than a line follower needs. A 640 by 480 camera renders faster and is closer to what a small robot can process in real time.</p>
+<h2 id="the-track">The track</h2>
+<p>The world uses a flat 40 by 40 m ground plane with a texture of the path drawn on it, and the launch file spawns the robot at a fixed spot on the line, facing along it. When the robot keeps losing the line in one particular corner, you can restart it in exactly the same spot every time, which never happens on a real floor.</p>
+<h2 id="a-frame-convention-worth-fixing-early">A frame convention worth fixing early</h2>
+<p>My controller flips the sign of both speeds before publishing:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>twist.linear.x = -linear_velocity</span></span>
+<span class="line"><span>twist.angular.z = -angular_velocity</span></span></code></pre>
+<p>That’s a sign the model’s “forward” doesn’t match ROS’s convention, where x points forward, y left and z up, and a positive yaw turns left. Negating in the controller works, but every other tool (teleop, navigation, RViz) will still disagree with the model. The cleaner fix is to rotate the robot’s base frame in the URDF so its x axis points forward. Then the controller publishes plain positive numbers and everything else agrees.</p>
+<h2 id="what-the-simulator-cant-tell-you">What the simulator can’t tell you</h2>
+<p>Simulation is a staging environment, not production. The lighting is perfect, the line is perfectly grey, the camera has no noise or motion blur, and the wheels grip like glue (the ground’s friction coefficient in my world is 100). Thresholds tuned in Gazebo will need retuning on a real floor.</p>
+<p>It’s still worth it. Getting the pipeline, the topics and the control logic right in simulation means the real-world session is about tuning numbers, not debugging plumbing.</p>
+<p>The controller itself, the OpenCV part, gets its own post next.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

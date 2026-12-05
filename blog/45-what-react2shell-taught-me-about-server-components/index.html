@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>What React2Shell taught me about Server Components · lijovijayan</title><meta name="description" content="On December 3, 2025, the React team disclosed CVE-2025-55182, soon nicknamed React2Shell. It was rated CVSS 10."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/45-what-react2shell-taught-me-about-server-components"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="What React2Shell taught me about Server Components · lijovijayan"><meta property="og:description" content="On December 3, 2025, the React team disclosed CVE-2025-55182, soon nicknamed React2Shell. It was rated CVSS 10."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/45-what-react2shell-taught-me-about-server-components"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2026-02-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="What React2Shell taught me about Server Components · lijovijayan"><meta name="twitter:description" content="On December 3, 2025, the React team disclosed CVE-2025-55182, soon nicknamed React2Shell. It was rated CVSS 10."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What React2Shell taught me about Server Components","description":"On December 3, 2025, the React team disclosed CVE-2025-55182, soon nicknamed React2Shell. It was rated CVSS 10.","datePublished":"2026-02-15T00:00:00.000Z","dateModified":"2026-02-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/45-what-react2shell-taught-me-about-server-components"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>What React2Shell taught me about Server Components</h1> <p class="lede">On December 3, 2025, the React team disclosed CVE-2025-55182, soon nicknamed React2Shell. It was rated CVSS 10.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2026-02-15T00:00:00.000Z"> Feb 15, 2026 </time> <span aria-hidden="true">·</span> <span>5 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/react">react</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p>On December 3, 2025, the React team disclosed CVE-2025-55182, soon nicknamed React2Shell. It was rated CVSS 10.0, the maximum: anyone could run code on a server that used React Server Components, without logging in, with a single HTTP request. Within days it was being exploited in the wild, and CISA added it to its list of known exploited vulnerabilities on December 5.</p>
+<p>Two months and several follow-up advisories later, it’s a good time to look at what actually happened and what it means for how we build with Server Components.</p>
+<h2 id="what-went-wrong">What went wrong</h2>
+<p>Server Components and Server Functions talk to the browser using React’s own wire format, often called the Flight protocol. When the browser calls a Server Function, it sends a serialized payload, and React on the server decodes it back into arguments.</p>
+<p>That decoding step was the problem. A crafted payload could make the server deserialize it in an unsafe way and end up running attacker-controlled code. Because this happens before your function runs, none of your own checks matter. Authentication, validation, rate limiting in the function body: the attacker never gets that far.</p>
+<p>Two details made it worse:</p>
+<ul>
+<li>You didn’t have to use Server Functions to be affected. If your app supported Server Components at all, the endpoint that decodes these payloads was there.</li>
+<li>You might not see React in your dependency list. Frameworks like Next.js ship their own copy of the React server packages inside the framework. npm ls react-server-dom-webpack could show nothing while the vulnerable code was in production. The fix was upgrading the framework, not React.</li>
+</ul>
+<h2 id="who-was-affected">Who was affected</h2>
+<p>The vulnerable packages were react-server-dom-webpack, react-server-dom-parcel and react-server-dom-turbopack, versions 19.0.0, 19.1.0, 19.1.1 and 19.2.0. Through them: the Next.js App Router (15.x and 16.x), React Router’s unstable RSC APIs, Waku, Redwood SDK, and the RSC plugins for Vite and Parcel.</p>
+<p>If your React app only runs in the browser, or uses classic server-side rendering without Server Components, it wasn’t affected.</p>
+<h2 id="it-didnt-end-with-one-patch">It didn’t end with one patch</h2>
+<p>The first fix went out on December 3 as 19.0.1, 19.1.2 and 19.2.1. Then, as researchers looked closely at the same code, more issues came out:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Advisory</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jan 26, 2026</td>
+<td>CVE-2026-23864</td>
+<td>Denial of service (crash, memory or CPU) via crafted requests. Fixed in 19.0.4, 19.1.5 and 19.2.4.</td>
+</tr>
+<tr>
+<td>Dec 11, 2025</td>
+<td>CVE-2025-67779</td>
+<td>A second denial-of-service case, found after the first DoS patch.</td>
+</tr>
+<tr>
+<td>Dec 11, 2025</td>
+<td>CVE-2025-55184</td>
+<td>Denial of service: a request could put the server in an infinite loop.</td>
+</tr>
+<tr>
+<td>Dec 11, 2025</td>
+<td>CVE-2025-55183</td>
+<td>Source code exposure: some Server Functions could be tricked into returning their own source.</td>
+</tr>
+<tr>
+<td>Dec 3, 2025</td>
+<td>CVE-2025-55182</td>
+<td>Remote code execution (React2Shell).</td>
+</tr>
+</tbody>
+</table>
+<p>That means anyone who patched once in December and stopped there was still exposed to the later issues. As of now, you want 19.0.4, 19.1.5, 19.2.4 or later, or the framework release that includes them.</p>
+<h2 id="what-i-took-away-from-it">What I took away from it</h2>
+<p>A Server Function is a public HTTP endpoint. It looks like a function call in your code, but anyone can call it with any payload, in any order, without using your UI. React2Shell was a bug in React itself, but the same mindset applies to your own code: validate every argument and check permissions inside every Server Function, as you would in a REST handler.</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'use server'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { z } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'zod'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">export</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> async</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> function</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> deleteProject</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">projectId</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">:</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> unknown</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> session</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> getSession</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">();</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">session) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">throw</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Not signed in'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> id</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> z.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">string</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">uuid</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">().</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">parse</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(projectId);</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> project</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> db.project.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">findUnique</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ where: { id } });</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  if</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> (project?.ownerId </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">!==</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> session.userId) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">throw</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> new</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> Error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'Not allowed'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  await</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> db.project.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">delete</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">({ where: { id } });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>The parameter type is unknown on purpose. TypeScript types don’t exist at runtime, and the caller isn’t necessarily your client code.</p>
+<p>Don’t hard-code secrets in source. The source exposure bug (CVE-2025-55183) could only leak what was written in the code. Keys read from process.env at runtime weren’t exposed. That was already good practice, and this made it concrete.</p>
+<p>Know what you’re actually running. “We’re on React 19.2.x” wasn’t enough information. What mattered was which framework version you deployed and which React build it bundled. Tools like Dependabot or npm audit flagged the framework advisories, but only for teams that act on them quickly.</p>
+<p>Patch on a schedule you can speed up. The first fix shipped the same day as the disclosure, and exploitation followed within days. Teams that could deploy a dependency update in an hour were fine. Teams with a two-week release train had a bad week. Hosting providers rolled out firewall rules as a stopgap, but the React team was clear that those were not a fix.</p>
+<p>More server surface means more server risk. Server Components move work from the browser to your server, and that’s still a good trade for many apps. But every feature that accepts input on the server is something to keep patched and to think about as an attacker would. This was the first critical RSC vulnerability. It’s unlikely to be the last.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

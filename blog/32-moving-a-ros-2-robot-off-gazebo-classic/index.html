@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Moving a ROS 2 robot off Gazebo Classic · lijovijayan</title><meta name="description" content="Gazebo Classic reached end of life at the end of January 2025. It still runs, but there are no more fixes, and newer ROS 2 releases don't support it."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/32-moving-a-ros-2-robot-off-gazebo-classic"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Moving a ROS 2 robot off Gazebo Classic · lijovijayan"><meta property="og:description" content="Gazebo Classic reached end of life at the end of January 2025. It still runs, but there are no more fixes, and newer ROS 2 releases don't support it."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/32-moving-a-ros-2-robot-off-gazebo-classic"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2025-02-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Moving a ROS 2 robot off Gazebo Classic · lijovijayan"><meta name="twitter:description" content="Gazebo Classic reached end of life at the end of January 2025. It still runs, but there are no more fixes, and newer ROS 2 releases don't support it."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Moving a ROS 2 robot off Gazebo Classic","description":"Gazebo Classic reached end of life at the end of January 2025. It still runs, but there are no more fixes, and newer ROS 2 releases don't support it.","datePublished":"2025-02-15T00:00:00.000Z","dateModified":"2025-02-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/32-moving-a-ros-2-robot-off-gazebo-classic"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Moving a ROS 2 robot off Gazebo Classic</h1> <p class="lede">Gazebo Classic reached end of life at the end of January 2025. It still runs, but there are no more fixes, and newer ROS 2 releases don&#39;t support it.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2025-02-15T00:00:00.000Z"> Feb 15, 2025 </time> <span aria-hidden="true">·</span> <span>4 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/ros2">ros2</a></li><li><a class="tag" href="/tags/robotics">robotics</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p><em>Code: line_follower_ws on GitHub, including ignition.launch.py</em></p>
+<p>Gazebo Classic reached end of life at the end of January 2025. It still runs, but there are no more fixes, and newer ROS 2 releases don’t support it. My line follower was built on Classic, so it was time to move it to the new Gazebo.</p>
+<p>For ROS 2 Humble, the matching new Gazebo is Fortress. That’s the version the Humble ros_gz packages are built for, so it’s the least painful target.</p>
+<p>The move isn’t a version bump. Almost every place where the simulator touches ROS changes.</p>
+<h2 id="what-changes">What changes</h2>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Gazebo Classic</th>
+<th>Gazebo Fortress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Launching</td>
+<td>gazebo_ros</td>
+<td>ros_gz_sim</td>
+</tr>
+<tr>
+<td>Spawning the robot</td>
+<td>spawn_entity.py</td>
+<td>ros_gz_sim create</td>
+</tr>
+<tr>
+<td>Diff-drive</td>
+<td>libgazebo_ros_diff_drive.so</td>
+<td>the DiffDrive system</td>
+</tr>
+<tr>
+<td>Camera</td>
+<td>libgazebo_ros_camera.so on the sensor</td>
+<td>a Sensors system in the world, plus the bridge</td>
+</tr>
+<tr>
+<td>Talking to ROS</td>
+<td>plugins publish ROS topics directly</td>
+<td>ros_gz_bridge translates every topic</td>
+</tr>
+<tr>
+<td>Model path</td>
+<td>GAZEBO_MODEL_PATH</td>
+<td>IGN_GAZEBO_RESOURCE_PATH</td>
+</tr>
+<tr>
+<td>Textured materials</td>
+<td>OGRE material scripts</td>
+<td>PBR materials in the SDF</td>
+</tr>
+</tbody>
+</table>
+<p>The bridge row is the big mental shift. In Classic, plugins lived inside the simulator and published ROS topics themselves. In new Gazebo, the simulator has its own transport layer and knows nothing about ROS. A bridge process sits in between and copies messages across.</p>
+<h2 id="the-step-everyone-misses-the-bridge">The step everyone misses: the bridge</h2>
+<p>My first Ignition launch file spawns the robot, and the robot appears. But nothing moves, because /cmd_vel from the controller never reaches the simulator, and no camera frames come back. Without a bridge, the two sides simply can’t hear each other.</p>
+<p>The bridge is one more node in the launch file:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>bridge = Node(</span></span>
+<span class="line"><span>    package='ros_gz_bridge',</span></span>
+<span class="line"><span>    executable='parameter_bridge',</span></span>
+<span class="line"><span>    arguments=[</span></span>
+<span class="line"><span>        '/cmd_vel@geometry_msgs/msg/Twist]ignition.msgs.Twist',</span></span>
+<span class="line"><span>        '/camera_sensor/image_raw@sensor_msgs/msg/Image[ignition.msgs.Image',</span></span>
+<span class="line"><span>        '/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock',</span></span>
+<span class="line"><span>    ],</span></span>
+<span class="line"><span>    output='screen',</span></span>
+<span class="line"><span>)</span></span></code></pre>
+<p>The character between the two types sets the direction. ] means ROS to Gazebo, [ means Gazebo to ROS, and @ means both ways. And on Fortress, the Gazebo message types are spelled ignition.msgs.<em>. From Gazebo Garden onwards they’re gz.msgs.</em>. Copy an example written for a newer Gazebo and you’ll get a bridge that starts fine and passes nothing.</p>
+<h2 id="the-diff-drive-plugin">The diff-drive plugin</h2>
+<p>The new plugin does the same job with slightly different settings:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="tsx"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">gazebo</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">plugin</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> filename</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ignition-gazebo-diff-drive-system"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">          name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ignition::gazebo::systems::DiffDrive"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">left_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>wheel_clamp_4_to_wheel_4&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">left_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">left_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>wheel_clamp_3_to_wheel_3&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">left_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">right_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>wheel_clamp_2_to_wheel_2&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">right_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">right_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>wheel_clamp_1_to_wheel_1&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">right_joint</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_separation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>0.280&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_separation</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_radius</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>0.050&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">wheel_radius</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">topic</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>cmd_vel&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">topic</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">plugin</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">gazebo</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
+<p>Notice wheel_radius. Classic’s plugin wanted the diameter (0.100), the new one wants the radius (0.050). Copy the old value across and the robot drives twice as fast as you asked, with no warning anywhere.</p>
+<h2 id="the-camera">The camera</h2>
+<p>Cameras in new Gazebo need a Sensors system loaded in the world, which renders the sensor images:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="tsx"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">plugin</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> filename</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ignition-gazebo-sensors-system"</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">        name</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"ignition::gazebo::systems::Sensors"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">render_engine</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>ogre2&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">render_engine</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">plugin</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
+<p>On the sensor itself, setting <topic>camera_sensor/image_raw</topic> keeps the same topic name the controller already subscribes to, so the controller doesn’t change at all.</p>
+<h2 id="the-textured-floor-disappears">The textured floor disappears</h2>
+<p>This one took me longest to understand. The line in my world is a picture of a path, applied to the ground plane with an OGRE material script. New Gazebo supports several rendering engines, so it doesn’t support OGRE scripts. The floor loads, but the texture is gone, and a line follower without a line is not much use.</p>
+<p>The replacement is a PBR material in the model’s SDF:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="tsx"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">material</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">diffuse</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>1 1 1 1&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">diffuse</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">pbr</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">metal</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">      &#x3C;</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">albedo_map</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">>model://line_path_ground_plane/materials/textures/path_2.png&#x3C;/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">albedo_map</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">    &#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">metal</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  &#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">pbr</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">&#x3C;/</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">material</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">></span></span></code></pre>
+<h2 id="the-model-path-that-only-worked-on-one-machine">The model path that only worked on one machine</h2>
+<p>Classic found my models through GAZEBO_MODEL_PATH, which I’d set in a .env file with an absolute path to my home directory. That works on exactly one computer. New Gazebo reads IGN_GAZEBO_RESOURCE_PATH on Fortress (and GZ_SIM_RESOURCE_PATH from Garden on). Setting it in the launch file from the package’s install directory works anywhere:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> launch.actions </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> SetEnvironmentVariable</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> ament_index_python.packages </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> get_package_share_directory</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> os</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">models_dir </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> os.path.join(get_package_share_directory(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'line_follower_models'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">), </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'models'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">)</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">set_model_path </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> SetEnvironmentVariable(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'IGN_GAZEBO_RESOURCE_PATH'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, models_dir)</span></span></code></pre>
+<h2 id="why-make-the-move-at-all">Why make the move at all?</h2>
+<p>Mostly because there isn’t a choice: staying on Classic means staying on old ROS releases. But the new structure is also easier to reason about. The bridge is one explicit list of every topic that crosses between ROS and the simulator, which makes “why isn’t this topic arriving?” a two-second check.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

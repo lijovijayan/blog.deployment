@@ -1,0 +1,136 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>ROS 2 explained for web developers · lijovijayan</title><meta name="description" content="ROS 2 has a reputation for being hard to get into. The docs talk about nodes, topics, DDS, QoS and colcon, and it all sounds like a new world."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/25-ros-2-explained-for-web-developers"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="ROS 2 explained for web developers · lijovijayan"><meta property="og:description" content="ROS 2 has a reputation for being hard to get into. The docs talk about nodes, topics, DDS, QoS and colcon, and it all sounds like a new world."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/25-ros-2-explained-for-web-developers"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2024-08-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="ROS 2 explained for web developers · lijovijayan"><meta name="twitter:description" content="ROS 2 has a reputation for being hard to get into. The docs talk about nodes, topics, DDS, QoS and colcon, and it all sounds like a new world."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ROS 2 explained for web developers","description":"ROS 2 has a reputation for being hard to get into. The docs talk about nodes, topics, DDS, QoS and colcon, and it all sounds like a new world.","datePublished":"2024-08-15T00:00:00.000Z","dateModified":"2024-08-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/25-ros-2-explained-for-web-developers"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>ROS 2 explained for web developers</h1> <p class="lede">ROS 2 has a reputation for being hard to get into. The docs talk about nodes, topics, DDS, QoS and colcon, and it all sounds like a new world.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2024-08-15T00:00:00.000Z"> Aug 15, 2024 </time> <span aria-hidden="true">·</span> <span>4 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/robotics">robotics</a></li><li><a class="tag" href="/tags/ros2">ros2</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p><em>Code: line_follower_ws on GitHub</em></p>
+<p>ROS 2 has a reputation for being hard to get into. The docs talk about nodes, topics, DDS, QoS and colcon, and it all sounds like a new world. If you build web apps, though, you already know most of these ideas under other names. Here’s the translation, using the line follower I built in ROS 2 Humble.</p>
+<h2 id="the-quick-map">The quick map</h2>
+<table>
+<thead>
+<tr>
+<th>ROS 2</th>
+<th>Closest web idea</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Node</td>
+<td>A small service or process with one job</td>
+</tr>
+<tr>
+<td>Topic</td>
+<td>A pub/sub channel, like a WebSocket room or a message queue topic</td>
+</tr>
+<tr>
+<td>Message type</td>
+<td>A TypeScript interface or JSON schema for what goes over the channel</td>
+</tr>
+<tr>
+<td>Service</td>
+<td>A request and response call, like a small HTTP endpoint</td>
+</tr>
+<tr>
+<td>Action</td>
+<td>A long-running job with progress updates and cancel</td>
+</tr>
+<tr>
+<td>Package and package.xml</td>
+<td>An npm package and package.json</td>
+</tr>
+<tr>
+<td>colcon build</td>
+<td>Building a monorepo with workspaces</td>
+</tr>
+<tr>
+<td>source install/setup.bash</td>
+<td>Loading the right environment, a bit like nvm use</td>
+</tr>
+<tr>
+<td>Launch file</td>
+<td>docker-compose: start several processes with their settings</td>
+</tr>
+<tr>
+<td>rqt_graph</td>
+<td>The network tab, showing who talks to whom</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nodes-and-topics">Nodes and topics</h2>
+<p>My line follower has one node that does the thinking. It subscribes to camera frames and publishes driving commands:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>class LineFollowerNode(Node):</span></span>
+<span class="line"><span>    def __init__(self):</span></span>
+<span class="line"><span>        super().__init__('line_follower')</span></span>
+<span class="line"><span>        self.bridge = CvBridge()</span></span>
+<span class="line"><span>        self.image_frame_subscriber = self.create_subscription(</span></span>
+<span class="line"><span>            Image, '/camera_sensor/image_raw', self.image_frame_callback, 10)</span></span>
+<span class="line"><span>        self.processed_image_frame_publisher = self.create_publisher(</span></span>
+<span class="line"><span>            Image, '/processed_frame', 10)</span></span>
+<span class="line"><span>        self.control_msg_publisher = self.create_publisher(</span></span>
+<span class="line"><span>            Twist, '/cmd_vel', 10)</span></span></code></pre>
+<p>If you squint, that’s an event handler on a socket:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">socket.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">on</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'camera_sensor/image_raw'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, (</span><span style="--shiki-light:#E36209;--shiki-dark:#FFAB70">frame</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">) </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=></span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">  const</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> command</span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583"> =</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> decide</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(frame);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  socket.</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">emit</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'cmd_vel'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">, command);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span></code></pre>
+<p>The important difference is that nobody calls anybody. The camera doesn’t know the line follower exists, and the wheels don’t know who sends /cmd_vel. Each node publishes to a named topic, and whoever is subscribed gets the message. That’s what lets you swap the simulated camera for a real one without touching the controller.</p>
+<h2 id="messages-are-typed">Messages are typed</h2>
+<p>Every topic carries one message type. /cmd_vel uses geometry_msgs/msg/Twist, which you can inspect like an API schema:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="bash"><code><span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">ros2</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> interface</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> show</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> geometry_msgs/msg/Twist</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Vector3</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  linear</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	float64</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> x</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	float64</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> y</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	float64</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> z</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">Vector3</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">  angular</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	float64</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> x</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	float64</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> y</span></span>
+<span class="line"><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">	float64</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> z</span></span></code></pre>
+<p>For a wheeled robot, linear.x is forward speed in metres per second and angular.z is turning speed in radians per second. Using the standard types matters: any ROS tool or package that drives a robot already speaks Twist on /cmd_vel.</p>
+<h2 id="the-cli-is-your-devtools">The CLI is your devtools</h2>
+<p>These commands do most of what the browser’s devtools do for a web app:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ros2 node list                  # what'</span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">s</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> running</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ros2 topic list                 # which channels exist</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ros2 topic echo /cmd_vel        # watch messages as they go by</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ros2 topic hz /camera_sensor/image_raw   # how often frames arrive</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">ros2 topic pub --once /cmd_vel geometry_msgs/msg/Twist "{</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">linear</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">x</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">0.2</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}}"</span></span></code></pre>
+<p>That last one is like sending a request from Postman. It lets you test the wheels without the controller running at all. And rqt_graph draws every node and topic as a graph, which is the fastest way to spot a typo in a topic name. A subscriber on /cmd_vell gets no errors, just silence.</p>
+<h2 id="launch-files-are-docker-compose">Launch files are docker-compose</h2>
+<p>Starting a robot means starting several processes together: the robot description publisher, the joint state publisher, the simulator and the step that spawns the robot into it. My gazebo.launch.py does exactly that, in Python. It’s the same job docker-compose does for a web stack: one command, many processes, each with its settings.</p>
+<h2 id="where-the-analogy-breaks">Where the analogy breaks</h2>
+<ul>
+<li>Quality of service. Topics have QoS settings, roughly “reliable” or “best effort”. Camera drivers often publish best effort, because a dropped frame doesn’t matter. A subscriber that insists on reliable delivery won’t get anything from a best-effort publisher. You get one easy-to-miss warning about incompatible QoS in the log, and then nothing. If a topic shows up in ros2 topic list but your callback never fires, check QoS.</li>
+<li>Discovery is automatic. ROS 2 finds other nodes on your network by itself. Two robots on the same Wi-Fi will happily hear each other. Set a different ROS_DOMAIN_ID for each, the way you’d give two dev servers different ports.</li>
+<li>Time. In simulation, the clock is the simulator’s clock, not the wall clock. Nodes that should follow it need use_sim_time set to true, or timestamps won’t line up.</li>
+</ul>
+<h2 id="where-to-start">Where to start</h2>
+<p>Install ROS 2 Humble on Ubuntu 22.04, write one node that publishes a counter and one that prints it, and watch both in rqt_graph. Once that clicks, the rest of ROS 2 is mostly learning which packages already exist so you don’t write them yourself.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Fusion 360 for a web developer: sketches, constraints and parameters · lijovijayan</title><meta name="description" content="My first rover was a small 3D-printed car with Ackermann steering, two N20 motors, an MG90S servo for the steering and an Arduino Nano listening to a 2. 4 GHz radio."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/19-fusion-360-for-a-web-developer-sketches-constraints-and-parameters"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Fusion 360 for a web developer: sketches, constraints and parameters · lijovijayan"><meta property="og:description" content="My first rover was a small 3D-printed car with Ackermann steering, two N20 motors, an MG90S servo for the steering and an Arduino Nano listening to a 2. 4 GHz radio."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/19-fusion-360-for-a-web-developer-sketches-constraints-and-parameters"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2024-03-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Fusion 360 for a web developer: sketches, constraints and parameters · lijovijayan"><meta name="twitter:description" content="My first rover was a small 3D-printed car with Ackermann steering, two N20 motors, an MG90S servo for the steering and an Arduino Nano listening to a 2. 4 GHz radio."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Fusion 360 for a web developer: sketches, constraints and parameters","description":"My first rover was a small 3D-printed car with Ackermann steering, two N20 motors, an MG90S servo for the steering and an Arduino Nano listening to a 2. 4 GHz radio.","datePublished":"2024-03-15T00:00:00.000Z","dateModified":"2024-03-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/19-fusion-360-for-a-web-developer-sketches-constraints-and-parameters"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Fusion 360 for a web developer: sketches, constraints and parameters</h1> <p class="lede">My first rover was a small 3D-printed car with Ackermann steering, two N20 motors, an MG90S servo for the steering and an Arduino Nano listening to a 2. 4 GHz radio.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2024-03-15T00:00:00.000Z"> Mar 15, 2024 </time> <span aria-hidden="true">·</span> <span>4 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/robotics">robotics</a></li><li><a class="tag" href="/tags/fusion360">fusion360</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p><em>Watch: Redesigning the rover in Fusion 360 · The upgraded rover · The first rover</em></p>
+<p>My first rover was a small 3D-printed car with Ackermann steering, two N20 motors, an MG90S servo for the steering and an Arduino Nano listening to a 2.4 GHz radio. For the next version I wanted a Raspberry Pi 4, a camera and a lidar on board. None of that fit, so I opened Fusion 360 and started the body again.</p>
+<p>I’m a web developer, and CAD looked completely foreign at first. It turns out that most of it maps onto ideas web developers already use every day.</p>
+<h2 id="sketches-are-layouts-constraints-are-layout-rules">Sketches are layouts, constraints are layout rules</h2>
+<p>Everything in Fusion starts as a 2D sketch: lines, circles and rectangles drawn on a plane, which you then extrude into 3D. A sketch drawn freehand is like absolutely positioned HTML. It looks right until you change one number.</p>
+<p>Constraints fix that. Instead of saying “this line is 40 mm long and starts here”, you say “this line is horizontal”, “these two edges are equal”, “this hole is centred between those two lines”. It’s the same shift as moving from fixed pixel positions to flexbox. You describe relationships and let the tool work out the positions.</p>
+<p>Fusion shows you how finished a sketch is. Lines that can still move are blue, and fully constrained lines turn black. It’s worth getting a sketch fully black before extruding it. An under-constrained sketch is like a layout that only works at one screen size: change a dimension later and parts of it slide somewhere you didn’t expect.</p>
+<h2 id="parameters-are-design-tokens">Parameters are design tokens</h2>
+<p>Under Modify → Change Parameters you can create named values and use them in any dimension. For a pocket that holds an MG90S servo, whose body is about 22.5 by 12 mm, that could look like this:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>servo_length    = 22.5 mm</span></span>
+<span class="line"><span>servo_width     = 12 mm</span></span>
+<span class="line"><span>clearance       = 0.3 mm</span></span>
+<span class="line"><span>pocket_length   = servo_length + 2 * clearance</span></span>
+<span class="line"><span>pocket_width    = servo_width + 2 * clearance</span></span></code></pre>
+<p>If the first print is too tight, you change clearance once and every pocket that uses it updates. That’s exactly what a CSS custom property gives you. It also makes the design readable: pocket_width tells you what a number is for, while 12.6 tells you nothing.</p>
+<h2 id="components-are-components">Components are components</h2>
+<p>Fusion has bodies, which are pieces of solid geometry, and components, which are containers with their own origin. Components can hold bodies, be reused, and be connected to each other with joints.</p>
+<p>The habit worth building early: make every physical part its own component. The chassis, the camera mount, the steering knuckle, the Raspberry Pi. It’s the same instinct as not writing your whole app in one file. Later, when you want to move the camera mount without dragging the chassis along, or add a joint so the steering linkage can actually turn, components are what make that possible.</p>
+<h2 id="the-timeline-is-your-git-history">The timeline is your git history</h2>
+<p>Along the bottom of the window, the timeline records every operation in order. You can drag the marker back, change an early sketch, and everything after it replays on top.</p>
+<p>It behaves a lot like git, conflicts included. If a later feature depended on a face that your change removed, that feature turns yellow or red in the timeline and you have to repair it, much like resolving a rebase. Two habits keep this rare: build features from sketches and planes rather than from faces of other features, and keep each sketch small.</p>
+<h2 id="designing-around-the-parts-first">Designing around the parts first</h2>
+<p>The rover redesign was built around the new parts: the Pi 4, the camera and the lidar, plus the steering servo and motors from the first version. The redesign video shows that process, and the physical rover followed about ten days later with the Pi, the camera and the lidar on board instead of the radio.</p>
+<p>Before printing, Inspect → Interference checks whether any two components overlap. It’s the closest thing CAD has to a type checker, and it catches the cable that can’t bend that tightly or the screw head that hits the battery.</p>
+<h2 id="what-id-tell-another-web-developer">What I’d tell another web developer</h2>
+<ul>
+<li>Constrain every sketch until it turns black. Blue lines are bugs waiting to happen.</li>
+<li>Name parameters the way you’d name variables.</li>
+<li>Give each physical part its own component from the start.</li>
+<li>Print a small test piece for any fit that matters before printing the whole body. An Ender 3 V2 takes hours for a full chassis and minutes for a test strip.</li>
+</ul>
+<p>None of this needs a mechanical engineering degree. It needs the same discipline we already use for layouts and code, applied to millimetres.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

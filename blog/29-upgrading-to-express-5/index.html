@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Upgrading to Express 5 · lijovijayan</title><meta name="description" content="Express 5 has been 'coming soon' for about ten years. In September it finally shipped as 5. 0. 0. The good news is that most apps need only small changes."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/29-upgrading-to-express-5"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Upgrading to Express 5 · lijovijayan"><meta property="og:description" content="Express 5 has been 'coming soon' for about ten years. In September it finally shipped as 5. 0. 0. The good news is that most apps need only small changes."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/29-upgrading-to-express-5"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2024-11-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Upgrading to Express 5 · lijovijayan"><meta name="twitter:description" content="Express 5 has been 'coming soon' for about ten years. In September it finally shipped as 5. 0. 0. The good news is that most apps need only small changes."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Upgrading to Express 5","description":"Express 5 has been 'coming soon' for about ten years. In September it finally shipped as 5. 0. 0. The good news is that most apps need only small changes.","datePublished":"2024-11-15T00:00:00.000Z","dateModified":"2024-11-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/29-upgrading-to-express-5"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Upgrading to Express 5</h1> <p class="lede">Express 5 has been &#39;coming soon&#39; for about ten years. In September it finally shipped as 5. 0. 0. The good news is that most apps need only small changes.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2024-11-15T00:00:00.000Z"> Nov 15, 2024 </time> <span aria-hidden="true">·</span> <span>4 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/node">node</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p>Express 5 has been “coming soon” for about ten years. In September it finally shipped as 5.0.0. The good news is that most apps need only small changes. The bad news is that one of those changes, the route syntax, will stop your app from starting until you fix it.</p>
+<p>Express 5 needs Node 18 or later.</p>
+<h2 id="the-best-part-async-errors-just-work">The best part: async errors just work</h2>
+<p>In Express 4, a rejected promise in a route handler wasn’t passed to your error handler. The request hung, or the process logged an unhandled rejection, unless you wrapped every handler in a try/catch or a helper like express-async-handler.</p>
+<p>In Express 5 this works on its own:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">app.get('/users/:id', async (req, res) => {</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  const</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic"> user</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic"> =</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic"> await</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic"> db.users.find(req.params.id);</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D"> // throws: "db down"</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  res.json(user);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">app.use((err, req, res, next) => {</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  console.error(err);</span></span>
+<span class="line"><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">  res.status(500).json({</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic"> error</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">: </span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">'Something</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic"> went</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic"> wrong'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> });</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">});</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">GET /users/</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">1</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> → </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">500</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">"error"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">:</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"Something went wrong"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>If a handler or middleware returns a promise that rejects, Express calls next(err) for you. You can delete all those wrappers.</p>
+<h2 id="route-paths-the-breaking-change">Route paths: the breaking change</h2>
+<p>Express 5 uses a new version of path-to-regexp, and a few patterns that were common in Express 4 now throw a TypeError when the route is registered. That means at startup, which is good, because you can’t miss it.</p>
+<p>Wildcards need a name. * on its own is no longer valid:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>// Express 4</span></span>
+<span class="line"><span>app.get('/files/*', handler);</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>// Express 5</span></span>
+<span class="line"><span>app.get('/files/*path', handler);</span></span></code></pre>
+<p>The matched part comes back as an array of segments:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="json"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">app.get('/files</span><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/*path', (req, res) => {</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">  res.json(req.params);</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">});</span></span>
+<span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">// GET /files/a/b/c.txt → {"path":["a","b","c.txt"]}</span></span></code></pre>
+<p>A catch-all like app.get(’*’, …) for a single-page app becomes app.get(’/*splat’, …). Note that this doesn’t match the root path / itself. If you need both, use /{*splat}.</p>
+<p>Optional parameters use braces. ? is gone:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>// Express 4</span></span>
+<span class="line"><span>app.get('/users/:id?', handler);</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>// Express 5</span></span>
+<span class="line"><span>app.get('/users{/:id}', handler);</span></span>
+<span class="line"><span>// GET /users   → req.params.id is undefined</span></span>
+<span class="line"><span>// GET /users/7 → req.params.id is '7'</span></span></code></pre>
+<p>No regex inside strings. Something like /api/:version(v1|v2) doesn’t work anymore. Either use a real RegExp for the route, or match the plain parameter and validate it in the handler.</p>
+<p>A quick grep for ’*, ?’ and ( in your route definitions finds most of these.</p>
+<h2 id="reqbody-is-undefined-without-a-parser">req.body is undefined without a parser</h2>
+<p>In Express 4, req.body was {} whenever a body parser was mounted, even if the request had no body or a different content type. In Express 5 it’s undefined. Code like const { name } = req.body now throws a TypeError instead of quietly giving you undefined.</p>
+<p>This shows up with requests that have no body, webhooks that send a content type your parser doesn’t handle, and clients that forget the Content-Type header. Default it where it matters:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">const</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">name</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">=</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> req.body </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">??</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {};</span></span></code></pre>
+<h2 id="query-strings-are-simpler">Query strings are simpler</h2>
+<p>The default query parser no longer builds nested objects:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>GET /orders?filter[status]=open&#x26;tag=a&#x26;tag=b</span></span>
+<span class="line"><span></span></span>
+<span class="line"><span>Express 4: { filter: { status: 'open' }, tag: ['a', 'b'] }</span></span>
+<span class="line"><span>Express 5: { 'filter[status]': 'open', tag: ['a', 'b'] }</span></span></code></pre>
+<p>Repeated keys still become arrays. If your API relies on the bracket syntax, switch back to the old behaviour with app.set(‘query parser’, ‘extended’).</p>
+<h2 id="removed-methods">Removed methods</h2>
+<p>These were deprecated for years and are now gone. Most codebases have a few:</p>
+<table>
+<thead>
+<tr>
+<th>Express 4</th>
+<th>Express 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>app.del()</td>
+<td>app.delete()</td>
+</tr>
+<tr>
+<td>req.param(‘id’)</td>
+<td>req.params.id, req.body.id or req.query.id</td>
+</tr>
+<tr>
+<td>res.send(404)</td>
+<td>res.sendStatus(404)</td>
+</tr>
+<tr>
+<td>res.json(obj, 201)</td>
+<td>res.status(201).json(obj)</td>
+</tr>
+<tr>
+<td>res.sendfile()</td>
+<td>res.sendFile()</td>
+</tr>
+<tr>
+<td>res.redirect(‘back’)</td>
+<td>res.redirect(req.get(‘Referrer’) || ’/’)</td>
+</tr>
+</tbody>
+</table>
+<p>res.status() is also stricter now. It only accepts integers between 100 and 999, so res.status(‘200’) throws.</p>
+<h2 id="how-to-upgrade">How to upgrade</h2>
+<ul>
+<li>Upgrade to Node 18 or later, then install express@5.</li>
+<li>Start the app. Fix every route that throws at startup.</li>
+<li>Search for the removed methods in the table above.</li>
+<li>Check routes that read req.body without a body parser, and anything that relies on nested query objects.</li>
+<li>Delete your async wrappers last, once everything else passes.</li>
+</ul>
+<p>The upgrade itself is usually an afternoon of work. Removing the try/catch boilerplate from every async handler is the part you’ll be glad you did.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

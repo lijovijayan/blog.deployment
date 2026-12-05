@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Adding three extra axes to Marlin · lijovijayan</title><meta name="description" content="A robot arm with six joints needs six stepper motors, moving together, from one stream of commands."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/34-adding-three-extra-axes-to-marlin"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Adding three extra axes to Marlin · lijovijayan"><meta property="og:description" content="A robot arm with six joints needs six stepper motors, moving together, from one stream of commands."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/34-adding-three-extra-axes-to-marlin"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2025-03-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Adding three extra axes to Marlin · lijovijayan"><meta name="twitter:description" content="A robot arm with six joints needs six stepper motors, moving together, from one stream of commands."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Adding three extra axes to Marlin","description":"A robot arm with six joints needs six stepper motors, moving together, from one stream of commands.","datePublished":"2025-03-15T00:00:00.000Z","dateModified":"2025-03-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/34-adding-three-extra-axes-to-marlin"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Adding three extra axes to Marlin</h1> <p class="lede">A robot arm with six joints needs six stepper motors, moving together, from one stream of commands.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2025-03-15T00:00:00.000Z"> Mar 15, 2025 </time> <span aria-hidden="true">·</span> <span>6 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/robotics">robotics</a></li><li><a class="tag" href="/tags/marlin">marlin</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p><em>Code: marlin-firmware on GitHub · Watch: 4DOF arm test rig</em></p>
+<p>A robot arm with six joints needs six stepper motors, moving together, from one stream of commands. A 3D printer board already does that for three or four motors, and current Marlin can drive up to nine axes. So instead of writing my own motion controller, I forked Marlin and turned a printer board into an arm controller.</p>
+<h2 id="why-not-write-it-myself">Why not write it myself?</h2>
+<p>For the same reason you don’t write your own HTTP server. Marlin already has the hard parts: an acceleration planner, step pulses generated from hardware timers, endstop handling, a G-code parser, and code to configure TMC drivers over UART. All of it has run on millions of printers.</p>
+<p>It also gives the arm a simple API. G-code is just lines of text over USB:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">G28                 ; home every joint</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">G1 X90 A45 F600     ; move two joints</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">M114                ; report where every joint is</span></span></code></pre>
+<p>Anything that can write to a serial port can drive it: Pronterface, a Python script, and later a ROS 2 node.</p>
+<h2 id="the-board">The board</h2>
+<p>The BTT Octopus Pro V1.1 has eight stepper driver slots, labelled MOTOR 0 to MOTOR 7, and an STM32H723 chip. In Marlin’s stock pin file, X, Y and Z use slots 0 to 2 (with a second Z motor on slot 3), and slots 4 to 7 are for extruders.</p>
+<p>The fork starts from Marlin’s bugfix-2.1.x branch, and builds with PlatformIO:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>pio run -e STM32H723ZE_btt</span></span></code></pre>
+<p>The result is firmware.bin in .pio/build/STM32H723ZE_btt/. Copy it to the root of an SD card, put the card in the board and power it on. The bootloader flashes it and renames the file to FIRMWARE.CUR, which is how you know it worked.</p>
+<h2 id="step-1-turn-on-the-extra-axes">Step 1: turn on the extra axes</h2>
+<p>Marlin calls axes 4 to 6 I, J and K. You enable them by giving each one a driver type:</p>
+<p>// Configuration.h
+#define MOTHERBOARD BOARD_BTT_OCTOPUS_PRO_V1_1</p>
+<p>#define I_DRIVER_TYPE  TMC2209
+#define J_DRIVER_TYPE  TMC2209
+#define K_DRIVER_TYPE  TMC2209</p>
+<p>#ifdef I_DRIVER_TYPE
+#define AXIS4_NAME ‘A’
+#define AXIS4_ROTATES
+#endif
+#ifdef J_DRIVER_TYPE
+#define AXIS5_NAME ‘B’
+#define AXIS5_ROTATES
+#endif
+#ifdef K_DRIVER_TYPE
+#define AXIS6_NAME ‘C’
+#define AXIS6_ROTATES
+#endif</p>
+<p>The naming is the confusing part. In the config files the axes are always I, J and K: I_MAX_POS, J_CURRENT, K_STALL_SENSITIVITY. In G-code they use whatever AXIS4_NAME and friends say, here A, B and C. It’s like a database column called created_at that your API exposes as createdAt. Same value, two names, and you need to know which side you’re on.</p>
+<p>AXIS4_ROTATES tells Marlin the axis is measured in degrees rather than millimetres.</p>
+<h2 id="step-2-remove-the-printer">Step 2: remove the printer</h2>
+<p>A robot arm has no hotend, no heated bed and no extruder, and if Marlin expects a heater but finds no thermistor, it halts with a MINTEMP error. So all of that goes:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">#define</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> EXTRUDERS</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">#define</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TEMP_SENSOR_0</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">#define</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> TEMP_SENSOR_BED</span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF"> 0</span></span></code></pre>
+<p>The extruder driver types are commented out too, which frees motor slots 4 to 6 for the new axes.</p>
+<h2 id="step-3-tell-marlin-its-an-arm">Step 3: tell Marlin it’s an arm</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">#define</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> ARTICULATED_ROBOT_ARM</span></span></code></pre>
+<p>This kinematics option maps every joint straight to an axis, with no maths in between. G1 X90 means “turn joint X to 90”, not “move the gripper to x = 90 mm”.</p>
+<p>It also changes what F, the feedrate, means. On a printer, F is the speed of the nozzle in millimetres per minute. On an arm there’s no single tool position to measure without kinematics, so Marlin treats each joint as if it were its own axis in a 6-dimensional space, and the move’s length is the length of that 6D vector. For example:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">G1 X30 A40 F600</span></span></code></pre>
+<p>from all zeros moves X by 30° and A by 40°. The length is √(30² + 40²) = 50, and F600 is 600 units per minute, or 10 per second. So the move takes 5 seconds, and both joints start and finish together. That’s a sensible behaviour, but it’s worth knowing when a move takes longer than you expected.</p>
+<h2 id="step-4-wire-the-new-axes-to-the-board">Step 4: wire the new axes to the board</h2>
+<p>The pin file for the board needs to know where I, J and K live. In the fork, the three extruder slots are simply renamed:</p>
+<p>// Marlin/src/pins/stm32h7/pins_BTT_OCTOPUS_PRO_V1_common.h
+#define I_STEP_PIN    PF9    // MOTOR 4, was E0
+#define J_STEP_PIN    PC13   // MOTOR 5, was E1
+#define K_STEP_PIN    PE2    // MOTOR 6, was E2</p>
+<p>(along with the matching direction, enable and UART pins).</p>
+<p>Homing needs an input pin too. The TMC2209 can detect a stall, when the motor hits a hard stop and the load spikes, and report it on its DIAG output. On the Octopus, a jumper under each driver connects DIAG to an endstop input, and for slots 4 to 6 those are the inputs labelled E0DET, E1DET and E2DET, normally used for filament sensors. With no extruders, they’re free:</p>
+<p>#define I_DIAG_PIN    PG12   // E0DET
+#define J_DIAG_PIN    PG13   // E1DET
+#define K_DIAG_PIN    PG14   // E2DET</p>
+<h2 id="step-5-home-without-switches">Step 5: home without switches</h2>
+<p>// Configuration_adv.h
+#define SENSORLESS_HOMING
+#define I_STALL_SENSITIVITY  8
+#define J_STALL_SENSITIVITY  8
+#define K_STALL_SENSITIVITY  8</p>
+<p>For a TMC2209 the threshold runs from 0 to 255, and higher means more sensitive. Too high and the joint “finds home” in mid-air. Too low and it grinds against the stop. M914 changes the value without reflashing, which saves a lot of SD card swaps while you look for the right number.</p>
+<p>X, Y and Z don’t home this way. Their stall settings stay commented out, and they home against ordinary endstop switches, which is what the repo’s endstop_homing_for_xyz_and_sensorless_homing_for_abc branch name spells out. The big joints near the base carry the most load, and a switch gives a repeatable home position whatever the load is.</p>
+<h2 id="testing-it">Testing it</h2>
+<p>Before asking the arm to do anything clever, I’d check each joint on its own:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="cpp"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">M119          ; show endstop states</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">G28 A         ; home just joint A</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">G1 A45 F600   ; move it to </span><span style="--shiki-light:#005CC5;--shiki-dark:#79B8FF">45</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">°</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">M114          ; does Marlin agree it</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">'s at 45°?</span></span></code></pre>
+<p>If a joint moves the wrong way or the wrong distance, that’s tuning, not wiring, and it’s the subject of the next post. The aim at this stage is smaller: six motors, each answering to its own letter.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>

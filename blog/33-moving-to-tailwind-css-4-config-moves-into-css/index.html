@@ -1,0 +1,127 @@
+<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+			(() => {
+				const key = 'theme';
+				const stored = localStorage.getItem(key);
+				const theme = stored === 'dark' ? 'dark' : 'light';
+				document.documentElement.setAttribute('data-theme', theme);
+			})();
+		</script><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="icon" href="/favicon.ico"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Moving to Tailwind CSS 4: config moves into CSS · lijovijayan</title><meta name="description" content="Tailwind CSS 4 came out in January, and the headline is speed: a new engine that builds in milliseconds. But the change you'll notice first is that tailwind. config."><meta name="author" content="lijovijayan"><link rel="canonical" href="https://blog.lijovijayan.dev/blog/33-moving-to-tailwind-css-4-config-moves-into-css"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="article"><meta property="og:title" content="Moving to Tailwind CSS 4: config moves into CSS · lijovijayan"><meta property="og:description" content="Tailwind CSS 4 came out in January, and the headline is speed: a new engine that builds in milliseconds. But the change you'll notice first is that tailwind. config."><meta property="og:url" content="https://blog.lijovijayan.dev/blog/33-moving-to-tailwind-css-4-config-moves-into-css"><meta property="og:site_name" content="lijovijayan"><meta property="article:published_time" content="2025-02-15T00:00:00.000Z"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Moving to Tailwind CSS 4: config moves into CSS · lijovijayan"><meta name="twitter:description" content="Tailwind CSS 4 came out in January, and the headline is speed: a new engine that builds in milliseconds. But the change you'll notice first is that tailwind. config."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Moving to Tailwind CSS 4: config moves into CSS","description":"Tailwind CSS 4 came out in January, and the headline is speed: a new engine that builds in milliseconds. But the change you'll notice first is that tailwind. config.","datePublished":"2025-02-15T00:00:00.000Z","dateModified":"2025-02-15T00:00:00.000Z","author":{"@type":"Person","name":"lijovijayan"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://blog.lijovijayan.dev/blog/33-moving-to-tailwind-css-4-config-moves-into-css"},"publisher":{"@type":"Person","name":"lijovijayan"}}</script><link rel="stylesheet" href="/_astro/_slug_.C4-mvn2Z.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/">lijovijayan</a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+	(() => {
+		const storageKey = 'theme';
+		const button = document.getElementById('theme-toggle');
+		if (!button) return;
+
+		const getTheme = () =>
+			document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+
+		const syncLabel = (theme) => {
+			button.setAttribute(
+				'aria-label',
+				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+			);
+		};
+
+		const setTheme = (theme) => {
+			document.documentElement.setAttribute('data-theme', theme);
+			localStorage.setItem(storageKey, theme);
+			syncLabel(theme);
+		};
+
+		syncLabel(getTheme());
+
+		button.addEventListener('click', () => {
+			setTheme(getTheme() === 'dark' ? 'light' : 'dark');
+		});
+	})();
+</script> </div> </div> </header> <main class="site-shell">  <article class="reading-column"> <header class="article-header"> <h1>Moving to Tailwind CSS 4: config moves into CSS</h1> <p class="lede">Tailwind CSS 4 came out in January, and the headline is speed: a new engine that builds in milliseconds. But the change you&#39;ll notice first is that tailwind. config.</p> <div class="byline"> <span>By <strong>lijovijayan</strong></span> <span aria-hidden="true">·</span> <time datetime="2025-02-15T00:00:00.000Z"> Feb 15, 2025 </time> <span aria-hidden="true">·</span> <span>5 min read</span> </div> <div class="article-tags"> <ul class="tag-list"><li><a class="tag" href="/tags/css">css</a></li><li><a class="tag" href="/tags/coding">coding</a></li></ul> </div> </header> <div class="prose">  <p>Tailwind CSS 4 came out in January, and the headline is speed: a new engine that builds in milliseconds. But the change you’ll notice first is that tailwind.config.js is gone by default. Your theme now lives in your CSS file, as CSS variables. A few utilities also quietly changed size, which is the part worth slowing down for.</p>
+<h2 id="setup-is-one-line-of-css">Setup is one line of CSS</h2>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#6A737D;--shiki-dark:#6A737D">/* app.css */</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@import </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"tailwindcss"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+<p>That replaces the three @tailwind directives from v3. The build tools moved into separate packages: @tailwindcss/vite for Vite, @tailwindcss/postcss for PostCSS, and @tailwindcss/cli for the command line. For Vite:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="python"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">//</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> vite.config.js</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> { defineConfig } </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> 'vite'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">import</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> tailwindcss </span><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">from</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> '@tailwindcss/vite'</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">export default defineConfig({</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  plugins: [tailwindcss()],</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">})</span><span style="--shiki-light:#B31D28;--shiki-light-font-style:italic;--shiki-dark:#FDAEB7;--shiki-dark-font-style:italic">;</span></span></code></pre>
+<p>There’s no content array either. Tailwind finds your templates by itself. More on that below, because it has a catch.</p>
+<h2 id="the-theme-is-css-now">The theme is CSS now</h2>
+<p>Extending the theme happens in an @theme block, using a naming convention that maps variables to utilities:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@import</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF"> "tailwindcss"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"></span>
+<span class="line"><span style="--shiki-light:#D73A49;--shiki-dark:#F97583">@theme</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> {</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  --color-brand-500: oklch(0</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.62</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> 0</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0">.19</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8"> 259);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  --font-display: "Inter", </span><span style="--shiki-light:#22863A;--shiki-dark:#85E89D">sans-serif</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">  --breakpoint-3xl: 120rem;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">}</span></span></code></pre>
+<p>From those three lines you get bg-brand-500, text-brand-500 and the rest of the colour utilities, font-display, and a 3xl: breakpoint variant. I built it to check: bg-brand-500 compiles to background-color: var(—color-brand-500).</p>
+<p>That var() is the real improvement. Theme values are now actual CSS custom properties on the page, so everything else can use them too: a third-party component, an inline style, a chart’s colours, a <canvas> reading getComputedStyle. In v3, theme values only existed at build time unless you exported them yourself.</canvas></p>
+<p>Custom utilities have their own directive now, instead of @layer utilities:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="text"><code><span class="line"><span>@utility content-auto {</span></span>
+<span class="line"><span>  content-visibility: auto;</span></span>
+<span class="line"><span>}</span></span></code></pre>
+<p>That works with variants (hover:content-auto, lg:content-auto) automatically.</p>
+<p>If you’re not ready to move a big config file, you can still load it:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@import </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"tailwindcss"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@config </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"../tailwind.config.js"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+<h2 id="automatic-detection-and-where-it-goes-wrong">Automatic detection, and where it goes wrong</h2>
+<p>Without a content array, Tailwind scans your project for class names. It skips files listed in .gitignore, binary files and CSS files.</p>
+<p>Notice what’s not on that list: node_modules. In a normal project, node_modules is in .gitignore, so it’s skipped. But in a folder that isn’t a git repository, or one without a .gitignore, Tailwind scans your dependencies too, and generates every class-like string it finds in them. In my test project, the same input CSS built to 23 KB with a .gitignore and 66 KB without one, with utilities like bg-red-500 that I never used.</p>
+<p>If your build output is suspiciously large, or you have a monorepo where the root isn’t what you want scanned, set the base path explicitly:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@import </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"tailwindcss"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(</span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"../src"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">);</span></span></code></pre>
+<p>or turn detection off and list sources yourself:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="ts"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@import </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"tailwindcss"</span><span style="--shiki-light:#6F42C1;--shiki-dark:#B392F0"> source</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">(none);</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@source </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"../src"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span>
+<span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">@source </span><span style="--shiki-light:#032F62;--shiki-dark:#9ECBFF">"../../packages/ui/src"</span><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">;</span></span></code></pre>
+<h2 id="the-utilities-that-changed-size">The utilities that changed size</h2>
+<p>This is the part that doesn’t break your build, it just changes how things look. Several scales shifted down a step, so the old name now means something bigger:</p>
+<table>
+<thead>
+<tr>
+<th>You wrote in v3</th>
+<th>v4 equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>shadow-sm</td>
+<td>shadow-xs</td>
+</tr>
+<tr>
+<td>shadow</td>
+<td>shadow-sm</td>
+</tr>
+<tr>
+<td>rounded-sm</td>
+<td>rounded-xs</td>
+</tr>
+<tr>
+<td>rounded</td>
+<td>rounded-sm</td>
+</tr>
+<tr>
+<td>blur-sm</td>
+<td>blur-xs</td>
+</tr>
+<tr>
+<td>outline-none</td>
+<td>outline-hidden</td>
+</tr>
+</tbody>
+</table>
+<p>So after upgrading, every shadow-sm in your code is a slightly bigger shadow than it was. Nothing errors.</p>
+<p>Two defaults changed too:</p>
+<ul>
+<li>ring is 1px and uses the current text colour. In v3 it was 3px and blue. Write ring-3 ring-blue-500 to keep the old look.</li>
+<li>Borders default to the current text colour, not gray-200. A bare border on a dark-text element is now a dark border. Add a colour, like border-gray-200, wherever you relied on the default.</li>
+</ul>
+<p>Opacity utilities like bg-opacity-50 are gone, replaced by the slash syntax you may already use: bg-black/50. In v4 it compiles to color-mix().</p>
+<h2 id="use-the-upgrade-tool">Use the upgrade tool</h2>
+<p>Renames like these are exactly what tools are for:</p>
+<pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="css"><code><span class="line"><span style="--shiki-light:#24292E;--shiki-dark:#E1E4E8">npx @tailwindcss/upgrade</span></span></code></pre>
+<p>It moves your config into CSS, swaps the directives, and renames utilities across your templates, including the size shifts above. Run it on a clean branch, read the diff, and click through the app afterwards. It handles class names it can find. Classes built from strings at runtime, like <code>shadow-${size}</code>, it can’t see.</p>
+<h2 id="check-your-browser-support-first">Check your browser support first</h2>
+<p>v4 leans on modern CSS: cascade layers, @property and color-mix(). It targets Safari 16.4, Chrome 111 and Firefox 128 or newer. If you have to support older browsers, stay on v3.4 for now. That’s a real reason not to upgrade, not just caution.</p>
+<h2 id="is-it-worth-it">Is it worth it?</h2>
+<p>For new projects, yes. Setup is simpler, builds are fast, and having the theme as CSS variables removes a whole class of “how do I get my Tailwind colours into this other thing” problems. For an existing project, the upgrade tool does most of the work. Budget your time for the visual review afterwards, because the changes that matter here are the ones that don’t throw errors.</p>  </div> </article>  </main> <footer class="site-footer"> <div class="site-shell site-footer__inner"> <div class="site-footer__meta"> <p>&copy; 2026 lijovijayan</p> <p> <a href="/rss.xml">RSS</a> <span aria-hidden="true"> · </span> <a href="/about">About</a> </p> </div> <ul class="social-links social-links--footer"> <li> <a href="https://lijovijayan.dev/" target="_blank" rel="noopener noreferrer"> Portfolio </a> </li><li> <a href="https://in.linkedin.com/in/lijovijayan" target="_blank" rel="noopener noreferrer"> LinkedIn </a> </li><li> <a href="https://github.com/lijovijayan" target="_blank" rel="noopener noreferrer"> GitHub </a> </li><li> <a href="https://www.youtube.com/@lijovijayan" target="_blank" rel="noopener noreferrer"> YouTube </a> </li><li> <a href="https://www.instagram.com/lijovijayan.log" target="_blank" rel="noopener noreferrer"> Instagram </a> </li><li> <a href="https://www.reddit.com/user/lijovijayan/" target="_blank" rel="noopener noreferrer"> Reddit </a> </li><li> <a href="https://x.com/lijovijayan00" target="_blank" rel="noopener noreferrer"> X </a> </li> </ul> </div> </footer> </body></html>
