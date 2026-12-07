@@ -1,13 +1,20 @@
-<!DOCTYPE html><html lang="en" data-theme="light"> <head><script>
+<!DOCTYPE html><html lang="en" data-theme="light" style="color-scheme: light"> <head><script>
 			(() => {
-				const key = 'theme';
-				const stored = localStorage.getItem(key);
-				const theme = stored === 'dark' ? 'dark' : 'light';
-				document.documentElement.setAttribute('data-theme', theme);
+				const key = 'blog-theme';
+				let theme = 'light';
+				try {
+					const stored = localStorage.getItem(key);
+					if (stored === 'dark') theme = 'dark';
+				} catch {
+					/* private mode / blocked storage */
+				}
+				const root = document.documentElement;
+				root.setAttribute('data-theme', theme);
+				root.style.colorScheme = theme;
 			})();
-		</script><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="Astro v5.18.2"><title>Tag: ros2 · lijovijayan</title><meta name="description" content="Posts tagged with ros2."><meta name="author" content="Lijo Vijayan (lijovijayan)"><link rel="canonical" href="https://blog.lijovijayan.dev/tags/ros2/"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="Tag: ros2 · lijovijayan"><meta property="og:description" content="Posts tagged with ros2."><meta property="og:url" content="https://blog.lijovijayan.dev/tags/ros2/"><meta property="og:site_name" content="lijovijayan"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Tag: ros2 · lijovijayan"><meta name="twitter:description" content="Posts tagged with ros2."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/_slug_.B-h0CTlp.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/"> <span class="brand__mark" aria-hidden="true"> <svg viewBox="0 0 64 64" width="22" height="22" fill="none"> <path d="M22 17.5v26.5h26.5" stroke="currentColor" stroke-width="5.5" stroke-linejoin="miter"></path> <circle cx="22" cy="17.5" r="5.25" fill="var(--color-accent)" stroke="currentColor" stroke-width="3.5"></circle> <circle cx="22" cy="44" r="5.25" fill="var(--color-accent)" stroke="currentColor" stroke-width="3.5"></circle> <circle cx="48.5" cy="44" r="5.25" fill="var(--color-accent)" stroke="currentColor" stroke-width="3.5"></circle> </svg> </span> <span class="brand__text">lijovijayan</span> <span class="visually-hidden">Lijo Vijayan</span> </a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags" aria-current="page">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
+		</script><meta charset="utf-8"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f6f8fa" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0d1419" media="(prefers-color-scheme: dark)"><meta name="generator" content="Astro v5.18.2"><title>Tag: ros2 · lijovijayan</title><meta name="description" content="Posts tagged with ros2."><meta name="author" content="Lijo Vijayan (lijovijayan)"><link rel="canonical" href="https://blog.lijovijayan.dev/tags/ros2/"><link rel="alternate" type="application/rss+xml" title="lijovijayan" href="/rss.xml"><meta property="og:type" content="website"><meta property="og:title" content="Tag: ros2 · lijovijayan"><meta property="og:description" content="Posts tagged with ros2."><meta property="og:url" content="https://blog.lijovijayan.dev/tags/ros2/"><meta property="og:site_name" content="lijovijayan"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="Tag: ros2 · lijovijayan"><meta name="twitter:description" content="Posts tagged with ros2."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet"><link rel="stylesheet" href="/_astro/_slug_.CouaINuS.css"></head> <body> <header class="site-header"> <div class="site-shell site-header__inner"> <a class="brand" href="/"> <span class="brand__mark" aria-hidden="true"> <svg viewBox="0 0 64 64" width="22" height="22" fill="none"> <path d="M22 17.5v26.5h26.5" stroke="currentColor" stroke-width="5.5" stroke-linejoin="miter"></path> <circle cx="22" cy="17.5" r="5.25" fill="var(--color-accent)" stroke="currentColor" stroke-width="3.5"></circle> <circle cx="22" cy="44" r="5.25" fill="var(--color-accent)" stroke="currentColor" stroke-width="3.5"></circle> <circle cx="48.5" cy="44" r="5.25" fill="var(--color-accent)" stroke="currentColor" stroke-width="3.5"></circle> </svg> </span> <span class="brand__text">lijovijayan</span> <span class="visually-hidden">Lijo Vijayan</span> </a> <div class="site-header__actions"> <nav class="nav" aria-label="Primary"> <a href="/">Writing</a> <a href="/tags" aria-current="page">Tags</a> <a href="/about">About</a> </nav> <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Toggle color theme"> <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.75"></circle> <path d="M12 2.5v2.25M12 19.25V21.5M4.93 4.93l1.6 1.6M17.47 17.47l1.6 1.6M2.5 12h2.25M19.25 12H21.5M4.93 19.07l1.6-1.6M17.47 6.53l1.6-1.6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"> <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 7 7 0 1 0 20 14.5Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"></path> </svg> </button> <script>
 	(() => {
-		const storageKey = 'theme';
+		const storageKey = 'blog-theme';
 		const button = document.getElementById('theme-toggle');
 		if (!button) return;
 
@@ -19,14 +26,22 @@
 				'aria-label',
 				theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
 			);
+			button.setAttribute('aria-pressed', String(theme === 'dark'));
 		};
 
 		const setTheme = (theme) => {
-			document.documentElement.setAttribute('data-theme', theme);
-			localStorage.setItem(storageKey, theme);
+			const root = document.documentElement;
+			root.setAttribute('data-theme', theme);
+			root.style.colorScheme = theme;
+			try {
+				localStorage.setItem(storageKey, theme);
+			} catch {
+				/* ignore */
+			}
 			syncLabel(theme);
 		};
 
+		// Default is light; only dark if the user previously chose it.
 		syncLabel(getTheme());
 
 		button.addEventListener('click', () => {
